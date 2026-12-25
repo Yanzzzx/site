@@ -133,3 +133,11 @@ label{display:block;font-weight:600;color:var(--tinta);margin-bottom:8px}
 .eu{width:min(100%,15rem);border-radius:14px}
 @media(max-width:899px){.eu{width:8.5rem}}
 .lado .txt h2{margin-bottom:14px}
+
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.guia-txt h3{font-size:1.125rem;margin:24px 0 0}.guia-txt h3+p{margin-top:6px}
+.guia-txt blockquote{margin:16px 0 0;padding:18px 20px;background:#eef4f7;border-radius:12px}.guia-txt blockquote p{margin:0}
+.guia-txt .fontes{margin-top:40px}
+.lista-guia{padding-left:1.3em}.lista-guia li{margin-top:8px}
+.guia-item{display:inline-block;padding:10px 0 2px}
+.previa a{color:inherit;text-decoration:underline;display:inline-block;padding:6px 0}

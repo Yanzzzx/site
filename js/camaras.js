@@ -12,7 +12,8 @@
   function sit(c){if(c[2])return"s";if(c[1]<75)return"b";return c[4].filter(ess).reduce(function(n,f){return n+bits(f[1])},0)===1?"u":"v"}
   function nota(n){return n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
   function fazer(b){return b&1?ITEM[0]:ITEM.filter(function(x,i){return b>>i&1}).join(". ")}
-  function li(f){var l=el("li",0,D.p[f[0]][1]);l.appendChild(el("em",0,fazer(f[1])+"."));return l}
+  var GUIA={"3.1":"receitas/","4.1":"despesas/","4.2":"despesas/","4.3":"despesas/","11.5":"gestao-fiscal/"};
+  function li(f){var l=el("li",0,D.p[f[0]][1]),g=GUIA[D.p[f[0]][0]];l.appendChild(el("em",0,fazer(f[1])+"."));if(g){var a=el("a","guia-item","O que a regra pede");a.href=g+(d.documentElement.dataset.previa?"index.html":"");l.appendChild(a)}return l}
   function lista(fs,c){var u=el("ul","falhas "+(c||""));fs.forEach(function(f){u.appendChild(li(f))});return u}
   function mostra(i,foco){
     var c=D.c[i],s=sit(c),g=c[4].filter(ess),o=c[4].filter(function(f){return!ess(f)});
@@ -21,8 +22,8 @@
     out.appendChild(el("span","lab "+(s==="s"?"ok":s==="b"?"bad":"warn"),c[2]?"Selo "+c[2]:SIT[s]));
     var h=el("h2",0,"Câmara de "+c[0]+": nota "+nota(c[1])+"%");h.tabIndex=-1;h.style.marginTop="12px";out.appendChild(h);
     var b=el("div","nota-barra"),w=el("i");w.style.width=c[1]+"%";b.appendChild(w);b.appendChild(el("span"));b.setAttribute("aria-hidden","true");out.appendChild(b);
-    if(g.length){out.appendChild(el("h3",0,s==="b"?"Itens obrigatórios para o selo que faltaram":g.length===1&&bits(g[0][1])===1?"O item que tirou o selo":"Os itens que tiraram o selo"));out.appendChild(lista(g,"grave"))}
-    else if(s==="b")out.appendChild(el("p",0,"Os itens obrigatórios foram cumpridos. O que faltou foi nota."));
+    if(g.length){out.appendChild(el("h3",0,s==="b"?"Itens essenciais que faltaram":g.length===1&&bits(g[0][1])===1?"O item essencial que tirou o selo":"Os itens essenciais que tiraram o selo"));out.appendChild(lista(g,"grave"))}
+    else if(s==="b")out.appendChild(el("p",0,"Os itens essenciais foram cumpridos. O que faltou foi nota."));
     if(o.length){
       out.appendChild(el("h3",0,o.length+(o.length===1?" outra pergunta ficou":" outras perguntas ficaram")+" com algo em aberto"));
       var G={},K=[];o.forEach(function(f){var k=D.p[f[0]][2];if(!G[k]){G[k]=[];K.push(k)}G[k].push(f)});
