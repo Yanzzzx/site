@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conferidor fiscal: produtos com CBS e IBS reduzidos no Bling</title>
+<meta name="description" content="Abra a planilha de produtos do Bling e veja quais podem ter alíquota zero ou 60% menor de CBS e IBS, e quanto a loja pagaria a mais.">
+<link rel="canonical" href="https://yanreis.dev.br/conferidor-fiscal/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Yan Reis"><meta property="og:url" content="https://yanreis.dev.br/conferidor-fiscal/"><meta property="og:title" content="Conferidor fiscal: produtos com CBS e IBS reduzidos no Bling"><meta property="og:description" content="Abra a planilha de produtos do Bling e veja quais podem ter alíquota zero ou 60% menor de CBS e IBS, e quanto a loja pagaria a mais."><meta property="og:image" content="https://yanreis.dev.br/imagem.png">
+<link rel="icon" type="image/svg+xml" href="../icone.svg">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7a45e9e4-c6d2-4a9d-9cff-05ecc1ddc9e6" data-exclude-search="true" data-exclude-hash="true" data-domains="yanreis.dev.br"></script><script defer src="../js/medir.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(../fontes/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--texto);font:14px/1.5 var(--fonte);-webkit-font-smoothing:antialiased}
+main{max-width:1000px;margin:auto;padding:32px 24px 48px}
+#inicio{max-width:640px;margin:auto}
+h1{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,summary{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acao);outline-offset:2px}
+::selection{background:var(--tinta)}
+.sub{color:var(--suave);margin-top:6px;font-size:15px;text-wrap:pretty}
+.bt{min-height:40px;padding:0 18px;border-radius:var(--raio);border:1px solid var(--acao);background:var(--painel);color:var(--acao);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:background .15s}
+.bt:hover{background:var(--tinta)}
+.bt.p{background:var(--acao);color:#fff}.bt.p:hover{background:var(--acaoHover)}
+.bt:disabled{background:var(--linha);border-color:var(--linha);color:var(--suave);cursor:not-allowed}
+.lk{border:0;background:none;padding:10px 0;color:var(--acao);font-weight:600;cursor:pointer}.lk:hover{text-decoration:underline;text-underline-offset:3px}
+.painel{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio)}
+/* inicio */
+.arq{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:20px}
+.arq+.arq{border-top:1px solid var(--linha)}
+.arq b{font-weight:600;font-size:15px}.arq small{font-size:13px;color:var(--suave)}
+.arq input{position:absolute;opacity:0;width:1px;height:1px}
+.arq input:focus-visible+.bt{outline:2px solid var(--acao);outline-offset:2px}
+.arq.ok small{color:var(--acao);font-weight:500;overflow-wrap:anywhere}
+.pe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.erro{color:#b3261e;font-weight:500;margin-top:14px}
+/* resultado */
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 32px;flex-wrap:wrap;margin-bottom:24px}
+.topo>div:first-child{flex:1 1 420px}
+.topo .sub b{color:var(--texto);font-weight:600}
+.acoes{display:flex;gap:10px}
+.abas{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--linha);overflow-x:auto}
+.abas button{flex:none;border:0;background:none;padding:14px 12px 12px;border-bottom:3px solid transparent;color:var(--suave);font-weight:500;cursor:pointer;white-space:nowrap}
+.abas button:hover{color:var(--texto)}
+.abas button:focus-visible{outline-offset:-3px}
+.abas [aria-selected=true]{color:var(--texto);font-weight:600;border-color:var(--marca)}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 170px 130px 16px;gap:16px;align-items:center;padding:0 20px}
+.cab{height:40px;font-size:13px;font-weight:600;color:var(--suave);border-bottom:1px solid var(--linha)}
+.d{text-align:right;font-variant-numeric:tabular-nums}
+details.l{border-bottom:1px solid var(--linha)}details.l:last-child{border:0}
+details.l>summary{min-height:52px;cursor:pointer;list-style:none}
+details.l>summary::-webkit-details-marker{display:none}
+details.l>summary:hover{background:var(--fundo)}
+details.l>summary:focus-visible{outline-offset:-2px}
+.nome{font-weight:500;padding-block:8px;overflow-wrap:anywhere}
+.seta{width:16px;height:16px;stroke:var(--suave);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+[open]>summary>.seta{transform:rotate(180deg)}
+.val{font-weight:600}.mut{color:var(--suave);font-weight:400}
+.det{padding:2px 20px 20px;display:grid;gap:10px;max-width:72ch;color:var(--suave)}
+.det b{color:var(--texto);font-weight:600}
+.det summary,#calc summary{color:var(--acao);font-weight:500;cursor:pointer;width:fit-content}
+.det details p{margin-top:6px;overflow-wrap:anywhere}
+.vazio{padding:36px 20px;text-align:center;color:var(--suave)}
+#mais{display:block;margin:auto}
+#calc{margin-top:4px}
+#calc>div{display:grid;gap:12px;margin-top:12px;max-width:72ch;color:var(--suave)}
+.aj{display:flex;gap:16px;flex-wrap:wrap}.aj label{display:grid;gap:4px;color:var(--texto);font-size:13px}
+.aj input{width:120px;height:40px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--painel);padding:0 12px}
+footer a{color:inherit;text-underline-offset:2px}footer p+p{margin-top:4px}
+#guia{display:inline-block;margin-top:16px;padding:10px 0;color:var(--acao);font-weight:600}
+footer{margin-top:28px;font-size:13px;color:var(--suave)}
+#inicio footer{margin-top:40px}
+@media(max-width:640px){
+ main{padding:20px 16px 40px}h1{font-size:21px}
+ .arq{grid-template-columns:1fr}.arq .bt{width:100%;margin-top:8px}
+ .acoes{width:100%}.acoes .bt{flex:1;padding:0 10px}
+ .cab{display:none}
+ .g{grid-template-columns:minmax(0,1fr) auto 16px;gap:0 12px;padding-inline:16px}
+ details.l>summary{padding-block:10px}
+ .nome{padding:0}.imp{grid-row:2;font-size:13px;color:var(--suave)}.val{grid-row:1/3;grid-column:2}.seta{grid-row:1/3;grid-column:3}
+ .det{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+
+<section id="inicio">
+ <h1>Conferidor fiscal</h1>
+ <p class="sub">Descubra quais produtos da loja podem pagar menos imposto na reforma tributária.</p>
+ <div class="painel" style="margin-top:24px">
+  <div class="arq" id="cx-produtos"><div><b>Planilha de produtos</b><br><small></small></div><div><input type="file" id="f-produtos" accept=".csv,text/csv"><label class="bt" for="f-produtos">Escolher</label></div></div>
+  <div class="arq" id="cx-vendas"><div><b>Relatório de vendas</b> <span class="mut">(opcional)</span><br><small></small></div><div><input type="file" id="f-vendas" accept=".csv,text/csv"><label class="bt" for="f-vendas">Escolher</label></div></div>
+ </div>
+ <p class="erro" id="erro" role="alert" hidden></p>
+ <div class="pe"><button class="lk" id="exemplo">Ver um exemplo</button><button class="bt p" id="conferir" disabled>Conferir</button></div>
+ <footer><p>Os arquivos não saem do seu navegador. <span class="aviso"></span></p><p>Em teste, feito por <a href="../">Yan Reis</a>. Achou um erro? <a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></p></footer>
+</section>
+
+<section id="resultado" hidden>
+ <div class="topo"><div><h1 id="tit" tabindex="-1" style="outline:0"></h1><p class="sub" id="res"></p></div>
+  <div class="acoes"><button class="bt" id="trocar">Trocar arquivos</button><button class="bt p" id="copia">Copiar para o contador</button></div></div>
+ <div class="painel"><div class="abas" role="tablist" aria-label="Situação dos produtos" id="abas"></div>
+  <div id="lista" role="tabpanel"></div></div>
+ <a id="guia" href="reducao-cbs-ibs-no-bling/">Como configurar a redução no Bling</a>
+ <details id="calc"><summary>Como o valor é calculado</summary><div>
+  <div class="aj"><label>CBS (%)<input id="cbs" inputmode="decimal" value="10,4"></label><label>ICMS médio da loja (%)<input id="icms" inputmode="decimal" value="12"></label></div>
+  <p id="supoe"></p>
+  <p>Vale para loja que paga a CBS fora da guia do Simples. O IBS de 0,1% já entra na conta. Não considera créditos de compra.</p>
+  <p>Regras do <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" style="color:var(--acao)">código aberto da Receita Federal</a>, versão de 26/11/2026, com a tabela de NCM de 01/03/2027.</p></div></details>
+ <footer><p>Estimativa. A classificação final é do contador. <span class="aviso"></span></p><p>Em teste, feito por <a href="../">Yan Reis</a>. Achou um erro? <a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></p></footer>
+</section>
+</main>
+<script src="temas.js"></script><script src="motor.js"></script><script src="catalogo.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=TEMAS[new URLSearchParams(location.search).get('tema')]||TEMAS.bling;
+for(const[k,v]of Object.entries(T.cor))document.documentElement.style.setProperty('--'+k,v);
+document.documentElement.style.setProperty('--fonte',T.fonte);document.documentElement.style.setProperty('--raio',T.raio);
+document.querySelectorAll('.aviso').forEach(e=>e.textContent=T.aviso);
+const br=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),lerN=i=>parseFloat($(i).value.replace(',','.'))||0;
+const pont=n=>n.length===8?n.slice(0,4)+'.'+n.slice(4,6)+'.'+n.slice(6):n||'vazio';
+const ABAS={corrigir:'Corrigir',confirmar:'Confirmar',problema:'Com problema',ok:'Em ordem'};
+const VAZIO={corrigir:'Nenhum produto para corrigir.',confirmar:'Nada para confirmar.',problema:'Nenhum problema encontrado.',ok:'Nenhum produto em ordem.'};
+$('guia').hidden=T!==TEMAS.bling;
+const mede=n=>window.umami&&umami.track(n,{pagina:location.pathname});
+let dados,ncms,desc,arqs={},prods=[],exemplo=false,semVendas=false,semClasse=false,fora=0,aba='corrigir',limite=50,res=[];
+const grupo=r=>r.situacao==='invalido'||r.situacao==='risco'?'problema':r.situacao;
+const red=o=>o.reducao===100?'Zero':o.reducao+'% menor';
+const conta=n=>n===1?'1 produto pode':n+' produtos podem';
+
+function caixas(){for(const k of['produtos','vendas']){const a=arqs[k],c=$('cx-'+k);c.classList.toggle('ok',!!a);
+ c.querySelector('small').textContent=a?a.nome+(k==='produtos'?`, ${a.r.produtos.filter(p=>!p.pai).length} produtos`:''):T[k];c.querySelector('label').textContent=a?'Trocar':'Escolher'}
+ $('conferir').disabled=!arqs.produtos||!dados}
+function erro(t){$('erro').textContent=t||'';$('erro').hidden=!t}
+async function abre(e,campo){const f=e.target.files[0];e.target.value='';if(!f)return;erro();
+ const b=await f.arrayBuffer(),u=new Uint8Array(b);
+ if((u[0]===0xD0&&u[1]===0xCF)||(u[0]===0x50&&u[1]===0x4B))return erro(`${f.name} é um arquivo do Excel. Abra no Excel, salve como CSV e escolha de novo.`);
+ let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1252').decode(b)}
+ const r=Motor.lerCSV(t);
+ if(campo==='vendas'&&r.tipo!=='vendas')return erro('Esse arquivo não é um relatório de vendas. Ele precisa ter as colunas Código e Quantidade.');
+ if(campo==='produtos'&&r.tipo!=='produtos')return erro('Esse arquivo não é a planilha de produtos. Ela precisa ter as colunas Descrição, NCM e Preço.');
+ if(campo==='produtos'&&!r.produtos.length)return erro('A planilha não tem produtos ativos.');
+ arqs[campo]={nome:f.name,r};caixas()}
+
+function mostra(){$('inicio').hidden=true;$('resultado').hidden=false;aba='corrigir';calcula();
+ aba=Object.keys(ABAS).find(k=>res.some(r=>grupo(r)===k))||'corrigir';tela();scrollTo(0,0);$('tit').focus()}
+function calcula(){const p={cbs:lerN('cbs'),ibs:.1,icms:lerN('icms')};res=prods.map(x=>Motor.confere(x,dados,ncms,p))}
+
+function linha(r){const g=grupo(r),o=r.sugestao;
+ const imp=g==='corrigir'?red(o):g==='confirmar'?'Pode ser '+red(o).toLowerCase():r.situacao==='invalido'?(r.ncm?'NCM não existe':'Sem NCM'):r.situacao==='risco'?'Redução sem direito':r.classe==='000001'?'Integral':'Já reduzido';
+ const v=g==='corrigir'||g==='confirmar'?(r.diferenca?`R$ ${br(r.diferenca)}`:'<span class="mut">sem vendas</span>'):'';
+ let d=`<p><b>NCM ${esc(pont(r.ncm))}</b>${r.zero?' (faltava o zero inicial)':''}. ${esc(desc.get(r.ncm)||(r.ncm?'Não está na tabela que vale em 01/03/2027. Confira o código com o contador.':'Preencha o NCM no cadastro do produto.'))}</p>`;
+ if(r.situacao==='risco')d+=`<p>A classificação ${esc(r.classe)} não aceita este NCM.</p>`;
+ for(const x of r.opcoes){const ts=[...new Set(x.itens.map(i=>i.t))].map(t=>dados.textos[t]);
+  d+=`<div><p><b>Classificação ${x.classe}</b>, imposto ${red(x).toLowerCase()}${x.condicional?', se cumprir a condição da lei':''}.</p><details><summary>Ver o texto da lei</summary>${ts.map(t=>`<p>${esc(t)}</p>`).join('')}</details></div>`}
+ return`<details class="l"><summary class="g"><span class="nome">${esc(r.nome)}</span><span class="imp">${imp}</span><span class="val d">${v}</span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="det">${d}</div></details>`}
+
+function tela(){
+ const n=k=>res.filter(r=>grupo(r)===k).length,c=n('corrigir'),soma=res.filter(r=>r.situacao==='corrigir').reduce((a,r)=>a+r.diferenca,0);
+ $('tit').textContent=c?conta(c)+' pagar menos imposto':n('confirmar')?conta(n('confirmar'))+' ter imposto menor':'Nenhum produto para corrigir';
+ $('res').innerHTML=!c?'':semVendas?'Para ver o valor total, troque os arquivos e inclua o relatório de vendas.':exemplo?`Do jeito que está, a loja paga <b>R$ ${br(soma)}</b> a mais por mês. Loja inventada.`:`${semClasse?'Com imposto integral em tudo, a loja paga':'Do jeito que está, a loja paga'} <b>R$ ${br(soma)}</b> a mais no período do relatório.`;
+ $('supoe').textContent=(semClasse?`A planilha não mostra se a loja já configurou alguma redução. A conta supõe imposto integral em todos os produtos.`:'')+(fora?` Itens vendidos que não estão na planilha de produtos: ${fora}.`:'');
+ $('supoe').hidden=!$('supoe').textContent;
+ $('abas').innerHTML=Object.entries(ABAS).map(([k,t])=>`<button role="tab" data-k="${k}" aria-selected="${k===aba}" tabindex="${k===aba?0:-1}">${t} (${n(k)})</button>`).join('');
+ const v=res.filter(r=>grupo(r)===aba).sort((a,b)=>b.diferenca-a.diferenca),com=aba==='corrigir'||aba==='confirmar';
+ $('lista').innerHTML=v.length?`<div class="g cab"><span>Produto</span><span>${com?'Imposto':'Situação'}</span><span class="d">${com?(semVendas?'A mais por unidade':'A mais'):''}</span><span></span></div>`+v.slice(0,limite).map(linha).join('')+(v.length>limite?`<button class="lk" id="mais">Mostrar mais ${Math.min(50,v.length-limite)}</button>`:''):`<p class="vazio">${VAZIO[aba]}</p>`}
+
+function relatorio(){const l=['Conferência fiscal para a reforma tributária (CBS e IBS)',`CBS ${$('cbs').value}%, ICMS médio ${$('icms').value}%`,semClasse?'Supõe tributação integral hoje em todos os produtos.':'',''];
+ for(const[s,t]of[['corrigir','NCM já se enquadra na redução'],['confirmar','Depende de condição da lei, confirmar'],['invalido','NCM fora da tabela de 01/03/2027'],['risco','Redução no cadastro sem respaldo no NCM']]){
+  const x=res.filter(r=>r.situacao===s);if(!x.length)continue;l.push(t+':');
+  for(const r of x)l.push(`- ${r.nome} | NCM ${pont(r.ncm)}${r.sugestao?` | cClassTrib ${r.sugestao.classe} (imposto ${red(r.sugestao).toLowerCase()}) | R$ ${br(r.diferenca)}${semVendas?' por unidade':exemplo?' por mês':' no período'}`:s==='risco'?` | hoje ${r.classe}`:''}`);l.push('')}
+ return l.join('\n')+'Estimativa. A classificação final é do contador.'}
+
+$('f-produtos').onchange=e=>abre(e,'produtos');$('f-vendas').onchange=e=>abre(e,'vendas');
+$('conferir').onclick=()=>{const b=arqs.produtos.r,m=arqs.vendas?.r.mapa,j=Motor.junta(b.produtos,m);prods=j.produtos;fora=j.fora;exemplo=false;semVendas=b.semVendas&&!m;semClasse=b.semClasse;limite=50;mostra();mede(arqs.vendas?'conferiu-com-vendas':'conferiu-so-produtos')};
+$('exemplo').onclick=()=>{if(!dados)return;prods=CATALOGO;exemplo=true;semVendas=semClasse=false;fora=0;limite=50;mostra();mede('viu-exemplo-conferidor')};
+$('trocar').onclick=()=>{$('resultado').hidden=true;$('inicio').hidden=false;caixas();$('exemplo').focus()};
+$('abas').onclick=e=>{const b=e.target.closest('button');if(b){aba=b.dataset.k;limite=50;tela();$('abas').querySelector('[aria-selected=true]').focus()}};
+$('abas').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const k=Object.keys(ABAS);aba=k[(k.indexOf(aba)+d+k.length)%k.length];limite=50;tela();$('abas').querySelector('[aria-selected=true]').focus()};
+$('lista').onclick=e=>{if(e.target.id==='mais'){limite+=50;tela()}};
+for(const i of['cbs','icms'])$(i).oninput=()=>{calcula();tela()};
+let tm;$('copia').onclick=async()=>{let t='Copiado';try{await navigator.clipboard.writeText(relatorio());mede(exemplo?'copiou-exemplo':'copiou-relatorio')}catch{t='Não deu para copiar'}$('copia').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('copia').textContent='Copiar para o contador',2500)};
+(async()=>{caixas();try{const[a,b]=await Promise.all([fetch('regras.json').then(r=>r.json()),fetch('ncm.csv').then(r=>r.text())]);
+ dados=a;desc=new Map(b.split(/\r?\n/).slice(1).filter(Boolean).map(l=>{const i=l.indexOf(';');return[l.slice(0,i),l.slice(i+1).replace(/^"|"$/g,'').replace(/<[^>]+>/g,'')]}));ncms=new Set(desc.keys());caixas()}
+ catch{erro('Não consegui carregar as tabelas. Recarregue a página.')}})();
+}</script></body></html>
