@@ -29,8 +29,8 @@
       K.forEach(function(k){var t=el("details","grupo");t.appendChild(el("summary",0,k+" ("+G[k].length+")"));t.appendChild(lista(G[k]));t.open=o.length<9;out.appendChild(t)});
     }else if(!g.length)out.appendChild(el("p",0,"Nenhum item ficou em aberto na avaliação."));
     out.appendChild(el("p","reply","É o retrato da avaliação de 2026. Parte pode ter sido corrigida depois. Quem define a nota e o selo é o Tribunal de Contas."));
-    var a=el("div","actions"),m="Olá, Yan. Vi a consulta da Câmara de "+c[0]+" no seu site e quero saber como o portal está hoje.";
-    var x=el("a","btn btn-main","Pedir a conferência de hoje, sem custo");x.href="mailto:yan@yanreis.dev.br?subject="+encodeURIComponent("Portal da Câmara de "+c[0])+"&body="+encodeURIComponent(m);a.appendChild(x);
+    var a=el("div","actions"),m="Oi, Yan. Vi a consulta da Câmara de "+c[0]+" no seu site e quero saber como o portal está hoje.";
+    var x=el("a","btn btn-main","Perguntar como está hoje");x.href="mailto:yan@yanreis.dev.br?subject="+encodeURIComponent("Portal da Câmara de "+c[0])+"&body="+encodeURIComponent(m);a.appendChild(x);
     var z=el("a","btn","Chamar no WhatsApp");z.href="https://wa.me/5541991654004?text="+encodeURIComponent(m);a.appendChild(z);
     if(/^https?:\/\//.test(c[3])){var y=el("a","btn","Abrir o site da câmara");y.href=c[3];y.rel="nofollow noopener";a.appendChild(y)}
     out.appendChild(a);out.appendChild(el("p","reply","Se o botão de e-mail não abrir, escreva para yan@yanreis.dev.br."));

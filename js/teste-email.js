@@ -150,7 +150,7 @@ root.TesteEmail={clean:clean,orgDomain:orgDomain,txt:txt,makeResolver:makeResolv
     var ul=el("ul","rows");row(ul,"O aviso contra falsos",DM[r.dmarc]);row(ul,"A lista de quem pode enviar",SP[r.spf]);out.appendChild(ul);
     var ac=el("div","actions");
     if(r.level!=="ok"){
-      ac.appendChild(link("btn-main","https://wa.me/5541991654004?text="+encodeURIComponent("Olá, Yan. Fiz o teste de e-mail do "+r.domain+" e o resultado foi: "+SEAL[r.level]+". Quero saber sobre o ajuste."),"Quero corrigir, por R$ 250"));
+      ac.appendChild(link("btn-main","https://wa.me/5541991654004?text="+encodeURIComponent("Oi, Yan. Fiz o teste de e-mail do "+r.domain+" e o resultado foi: "+SEAL[r.level]+". Quero saber sobre o ajuste."),"Quero corrigir, por R$ 250"));
     }
     var c=el("button","btn btn-alt");c.type="button";c.appendChild(el("span",0,"Copiar link do resultado"));
     c.addEventListener("click",function(){var u=share(r.domain),s=c.firstElementChild;
@@ -181,7 +181,7 @@ root.TesteEmail={clean:clean,orgDomain:orgDomain,txt:txt,makeResolver:makeResolv
       var ac=el("div","actions"),b=el("button","btn btn-alt");b.type="button";b.appendChild(el("span",0,"Baixar planilha (CSV)"));
       b.addEventListener("click",function(){var u=URL.createObjectURL(new Blob([csv(rs)],{type:"text/csv;charset=utf-8"})),a=el("a");a.href=u;a.download="teste-email.csv";d.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)});
       ac.appendChild(b);
-      if(n)ac.appendChild(link("btn-main","https://wa.me/5541991654004?text="+encodeURIComponent("Olá, Yan. Testei uma lista de "+ok.length+" empresas e "+n+" precisam de ajuste. Quero conversar."),"Falar sobre a lista"));
+      if(n)ac.appendChild(link("btn-main","https://wa.me/5541991654004?text="+encodeURIComponent("Oi, Yan. Testei uma lista de "+ok.length+" empresas e "+n+" precisam de ajuste. Quero conversar."),"Falar sobre a lista"));
       out.appendChild(ac);h.focus({preventScroll:true});
     });
   }
