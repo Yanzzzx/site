@@ -151,12 +151,12 @@ function mostra(){$('inicio').hidden=true;$('resultado').hidden=false;aba='corri
 function calcula(){const p={cbs:lerN('cbs'),ibs:.1,icms:lerN('icms')};res=prods.map(x=>Motor.confere(x,dados,ncms,p))}
 
 function linha(r){const g=grupo(r),o=r.sugestao;
- const imp=g==='corrigir'?red(o):g==='confirmar'?'Pode ser '+red(o).toLowerCase():r.situacao==='invalido'?(r.ncm?'NCM não existe':'Sem NCM'):r.situacao==='risco'?'Redução sem direito':r.classe==='000001'?'Integral':'Já reduzido';
- const v=g==='corrigir'||g==='confirmar'?(r.diferenca?`R$ ${br(r.diferenca)}`:'<span class="mut">sem vendas</span>'):'';
+ const imp=g==='corrigir'?red(o):g==='confirmar'?(r.improvavel?'Pouco provável':'Pode ser '+red(o).toLowerCase()):r.situacao==='invalido'?(r.ncm?'NCM não existe':'Sem NCM'):r.situacao==='risco'?'Redução sem direito':r.classe==='000001'?'Integral':'Já reduzido';
+ const v=r.improvavel?'':g==='corrigir'||g==='confirmar'?(r.diferenca?`R$ ${br(r.diferenca)}`:'<span class="mut">sem vendas</span>'):'';
  let d=`<p><b>NCM ${esc(pont(r.ncm))}</b>${r.zero?' (faltava o zero inicial)':''}. ${esc(desc.get(r.ncm)||(r.ncm?'Não está na tabela que vale em 01/03/2027. Confira o código com o contador.':'Preencha o NCM no cadastro do produto.'))}</p>`;
  if(r.situacao==='risco')d+=`<p>A classificação ${esc(r.classe)} não aceita este NCM.</p>`;
  for(const x of r.opcoes){const ts=[...new Set(x.itens.map(i=>i.t))].map(t=>dados.textos[t]);
-  d+=`<div><p><b>Classificação ${x.classe}</b>, imposto ${red(x).toLowerCase()}${x.condicional?', se cumprir a condição da lei':''}.</p><details><summary>Ver o texto da lei</summary>${ts.map(t=>`<p>${esc(t)}</p>`).join('')}</details></div>`}
+  d+=`<div><p><b>Classificação ${x.classe}</b>, imposto ${red(x).toLowerCase()}${x.condicional?', se cumprir a condição da lei':''}.${x.pista?` A lei fala em ${esc(x.pista.cita)}.${x.pista.combina===true?' O nome do produto combina.':x.pista.combina===false?' O nome do produto não combina.':''}`:''}</p><details><summary>Ver o texto da lei</summary>${ts.map(t=>`<p>${esc(t)}</p>`).join('')}</details></div>`}
  return`<details class="l"><summary class="g"><span class="nome">${esc(r.nome)}</span><span class="imp">${imp}</span><span class="val d">${v}</span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="det">${d}</div></details>`}
 
 function tela(){
@@ -166,13 +166,13 @@ function tela(){
  $('supoe').textContent=(semClasse?`A planilha não mostra se a loja já configurou alguma redução. A conta supõe imposto integral em todos os produtos.`:'')+(fora?` Itens vendidos que não estão na planilha de produtos: ${fora}.`:'');
  $('supoe').hidden=!$('supoe').textContent;
  $('abas').innerHTML=Object.entries(ABAS).map(([k,t])=>`<button role="tab" data-k="${k}" aria-selected="${k===aba}" tabindex="${k===aba?0:-1}">${t} (${n(k)})</button>`).join('');
- const v=res.filter(r=>grupo(r)===aba).sort((a,b)=>b.diferenca-a.diferenca),com=aba==='corrigir'||aba==='confirmar';
+ const v=res.filter(r=>grupo(r)===aba).sort((a,b)=>!!a.improvavel-!!b.improvavel||b.diferenca-a.diferenca),com=aba==='corrigir'||aba==='confirmar';
  $('lista').innerHTML=v.length?`<div class="g cab"><span>Produto</span><span>${com?'Imposto':'Situação'}</span><span class="d">${com?(semVendas?'A mais por unidade':'A mais'):''}</span><span></span></div>`+v.slice(0,limite).map(linha).join('')+(v.length>limite?`<button class="lk" id="mais">Mostrar mais ${Math.min(50,v.length-limite)}</button>`:''):`<p class="vazio">${VAZIO[aba]}</p>`}
 
 function relatorio(){const l=['Conferência fiscal para a reforma tributária (CBS e IBS)',`CBS ${$('cbs').value}%, ICMS médio ${$('icms').value}%`,semClasse?'Supõe tributação integral hoje em todos os produtos.':'',''];
  for(const[s,t]of[['corrigir','NCM já se enquadra na redução'],['confirmar','Depende de condição da lei, confirmar'],['invalido','NCM fora da tabela de 01/03/2027'],['risco','Redução no cadastro sem respaldo no NCM']]){
   const x=res.filter(r=>r.situacao===s);if(!x.length)continue;l.push(t+':');
-  for(const r of x)l.push(`- ${r.nome} | NCM ${pont(r.ncm)}${r.sugestao?` | cClassTrib ${r.sugestao.classe} (imposto ${red(r.sugestao).toLowerCase()}) | R$ ${br(r.diferenca)}${semVendas?' por unidade':exemplo?' por mês':' no período'}`:s==='risco'?` | hoje ${r.classe}`:''}`);l.push('')}
+  for(const r of x)l.push(`- ${r.nome} | NCM ${pont(r.ncm)}${r.sugestao?` | cClassTrib ${r.sugestao.classe} (imposto ${red(r.sugestao).toLowerCase()}) ${r.sugestao.pista?` | a lei fala em ${r.sugestao.pista.cita}`:''} | ${r.improvavel?'pouco provável pelo nome':'R$ '+br(r.diferenca)}${r.improvavel?'':semVendas?' por unidade':exemplo?' por mês':' no período'}`:s==='risco'?` | hoje ${r.classe}`:''}`);l.push('')}
  return l.join('\n')+'Estimativa. A classificação final é do contador.'}
 
 $('f-produtos').onchange=e=>abre(e,'produtos');$('f-vendas').onchange=e=>abre(e,'vendas');

@@ -22,6 +22,34 @@
     return l.sort((a, b) => a.condicional - b.condicional || b.reducao - a.reducao);
   }
 
+  // Contexto: o nome do produto ajuda onde a lei cita algo mais estreito que o NCM.
+  // [classe, inicio do NCM, nome que combina, nome que nao combina, o que a lei cita]
+  const PISTAS = [
+    ['200003', /^0406(1090|2000|90[123]0)/, /mu[sc]+arela|mo[zs]+arela|minas|prato|coalho|ricota|requeij|provolone|parmes|frescal|reino/, /gorgonzola|brie|camembert|gruyere|emmental|gouda|cheddar|cream cheese|roquefort|vegano|vegetal/, 'mozarela, minas, prato, coalho, ricota, requeijão, provolone, parmesão, fresco não maturado e do reino'],
+    ['200003', /^11029000/, /aveia/, /arroz|centeio|cevada|sorgo/, 'farinha de aveia'],
+    ['200003', /^11062000/, /mandioca|aipim|macaxeira/, /sagu|batata|inhame/, 'farinha de mandioca'],
+    ['200003', /^11041900/, /milho/, /arroz|cevada|trigo|centeio/, 'grãos de milho'],
+    ['200003', /^19059090/, /pao (frances|de sal)|cacetinho/, /bolo|biscoito|bolacha|torrada|pizza|croissant|pao de queijo|ciabatta|baguete|brioche|australiano|fermentacao natural|panetone|salgad|wafer/, 'pão francês'],
+    ['200003', /^21069090/, /formula infantil|fenilceton|\bpku\b/, /whey|creatina|suplement|vitamin|colageno|termogenic|bcaa|treino|energetic|proteina/, 'fórmulas infantis e fórmulas para erros inatos do metabolismo'],
+    ['200003', /^2501/, /iodado|refinado|cozinha|marinho|rosa/, /piscina|gado|animal|epsom|banho/, 'sal para consumo humano'],
+    ['200003', /^030[234]/, null, /salmao|atum|bacalhau|truta|hadoque/, 'peixes, exceto salmão, atum, bacalhau e outros'],
+    ['200014', /^08(041020|042020|062000)/, null, /./, 'fruta fresca, refrigerada ou congelada, e este código é de fruta seca'],
+    ['200014', /^08/, /fresc|congelad|in natura/, /\bsec[oa]s?\b|passas?\b|desidratad|cristalizad|em calda/, 'fruta fresca, refrigerada ou congelada sem açúcar'],
+    ['200034', /^0802/, /castanha|pinhao|\bbaru\b|pequi/, /amendoa|avela|\bnoz(es)?\b|pistache|macadamia/, 'castanhas e frutos regionais'],
+    ['200034', /^2009/, /integral|100%|natural|sem acucar/, /nectar|refresco|adocad|com acucar/, 'suco natural sem açúcar e sem conservante'],
+    ['200034', /^22029900/, /lacte|leite ferm|iogurte/, /aveia|soja|amendoa|coco|refrigerante|\bcha\b|energetic|isotonic|cerveja/, 'bebidas e compostos lácteos'],
+    ['200034', /^20029000/, /extrato/, /molho|polpa|pure|passata|pelad/, 'extrato de tomate'],
+    ['200035', /^38089419/, /agua sanitaria/, /desinfetante|alcool|multiuso|inseticida|algicida/, 'água sanitária'],
+    ['200035', /^34011900/, /barra/, /liquid|lenco|em po\b/, 'sabão em barra'],
+    ['200013', /^96190000/, /absorvente|tampao|tampoes/, /fralda|lenco|cueiro/, 'absorventes e tampões higiênicos']
+  ];
+  const semAcento = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function pista(classe, ncm, nome) {
+    const p = PISTAS.find(x => x[0] === classe && x[1].test(ncm)); if (!p) return null;
+    const n = semAcento(nome), sim = !!p[2] && p[2].test(n), nao = p[3].test(n);
+    return { cita: p[4], combina: sim && !nao ? true : nao && !sim ? false : null };
+  }
+
   // Imposto embutido no preco pago: tira o ICMS da base e separa CBS e IBS "por dentro".
   function imposto(receita, reducao, p) {
     const a = (p.cbs + p.ibs) / 100 * (1 - reducao / 100);
@@ -38,18 +66,25 @@
     const r = { ...prod, ncm, zero, classe: classeAtual, receita, pago, situacao: 'ok', opcoes: [], diferenca: 0 };
     if (ncm.length !== 8 || !ncms.has(ncm)) { r.situacao = 'invalido'; return r; }
     r.opcoes = opcoes(ncm, dados);
+    for (const o of r.opcoes) if (o.condicional) o.pista = pista(o.classe, ncm, prod.nome);
     const conhecida = dados.classes[classeAtual];
     if (conhecida && redAtual > 0 && !r.opcoes.some(o => o.classe === classeAtual)) {
       r.situacao = 'risco';
       r.diferenca = pago - imposto(receita, 0, p);
       return r;
     }
-    const melhor = r.opcoes.find(o => !o.raro && o.reducao > redAtual);
-    if (melhor && redAtual === 0) {
-      r.sugestao = melhor;
-      r.alternativa = r.opcoes.find(o => !o.raro && o.reducao > melhor.reducao);
-      r.situacao = melhor.condicional ? 'confirmar' : 'corrigir';
-      r.diferenca = pago - imposto(receita, melhor.reducao, p);
+    if (redAtual === 0) {
+      const uteis = r.opcoes.filter(o => !o.raro && o.reducao > redAtual);
+      const provaveis = uteis.filter(o => o.pista?.combina !== false);
+      // Absorvente tem regra propria, de imposto zero, e o nome basta para separar da fralda.
+      const absorvente = provaveis.find(o => o.classe === '200013' && o.pista?.combina);
+      const melhor = absorvente || provaveis[0] || uteis[0];
+      if (melhor) {
+        r.sugestao = melhor;
+        r.situacao = melhor.condicional && !absorvente ? 'confirmar' : 'corrigir';
+        r.improvavel = !provaveis.length;
+        r.diferenca = r.improvavel ? 0 : pago - imposto(receita, melhor.reducao, p);
+      }
     }
     return r;
   }
