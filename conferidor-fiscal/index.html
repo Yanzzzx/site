@@ -15,7 +15,8 @@
 body{margin:0;background:var(--fundo);color:var(--texto);font:14px/1.5 var(--fonte);-webkit-font-smoothing:antialiased}
 main{max-width:1000px;margin:auto;padding:32px 24px 48px}
 #inicio{max-width:640px;margin:auto}
-h1{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
+#tit{outline:0}
+h1,h2{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:0;text-wrap:balance}
 p{margin:0}
 button,input,summary{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acao);outline-offset:2px}
@@ -27,6 +28,8 @@ button,input,summary{font:inherit;color:inherit}
 .bt:disabled{background:var(--linha);border-color:var(--linha);color:var(--suave);cursor:not-allowed}
 .lk{border:0;background:none;padding:10px 0;color:var(--acao);font-weight:600;cursor:pointer}.lk:hover{text-decoration:underline;text-underline-offset:3px}
 .painel{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio)}
+.barra{display:flex;gap:0 22px;padding:4px 24px;background:var(--painel);border-bottom:1px solid var(--linha);font-size:13px}.barra a{min-height:40px;display:inline-flex;align-items:center;color:var(--suave);text-decoration:none}.barra a:first-child{margin-right:auto;font-weight:600;color:var(--texto)}.barra a:hover{color:var(--acao);text-decoration:underline}
+@media(max-width:640px){.barra{padding-inline:16px}}
 /* inicio */
 .arq{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;padding:20px}
 .arq+.arq{border-top:1px solid var(--linha)}
@@ -73,7 +76,7 @@ footer a{color:inherit;text-underline-offset:2px}footer p+p{margin-top:4px}
 footer{margin-top:28px;font-size:13px;color:var(--suave)}
 #inicio footer{margin-top:40px}
 @media(max-width:640px){
- main{padding:20px 16px 40px}h1{font-size:21px}
+ main{padding:20px 16px 40px}h1,h2{font-size:21px}
  .arq{grid-template-columns:1fr}.arq .bt{width:100%;margin-top:8px}
  .acoes{width:100%}.acoes .bt{flex:1;padding:0 10px}
  .cab{display:none}
@@ -83,7 +86,7 @@ footer{margin-top:28px;font-size:13px;color:var(--suave)}
  .det{padding-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><main>
+</style></head><body><nav class="barra" aria-label="Principal"><a href="../">Yan Reis</a><a href="reducao-cbs-ibs-no-bling/">Como configurar</a><a href="mailto:yan@yanreis.dev.br">Contato</a></nav><main>
 
 <section id="inicio">
  <h1>Conferidor fiscal</h1>
@@ -98,7 +101,7 @@ footer{margin-top:28px;font-size:13px;color:var(--suave)}
 </section>
 
 <section id="resultado" hidden>
- <div class="topo"><div><h1 id="tit" tabindex="-1" style="outline:0"></h1><p class="sub" id="res"></p></div>
+ <div class="topo"><div><h2 id="tit" tabindex="-1"></h2><p class="sub" id="res"></p></div>
   <div class="acoes"><button class="bt" id="trocar">Trocar arquivos</button><button class="bt p" id="copia">Copiar para o contador</button></div></div>
  <div class="painel"><div class="abas" role="tablist" aria-label="Situação dos produtos" id="abas"></div>
   <div id="lista" role="tabpanel"></div></div>
