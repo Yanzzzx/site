@@ -3,7 +3,7 @@ window.TEMAS = {
   bling: {
     app: 'Bling',
     produtos: 'Cadastros, Produtos. Filtre por Ativos, depois Mais ações, Exportar dados para planilha, em CSV. Se vierem vários arquivos, escolha todos',
-    vendas: 'Vendas, Ver relatórios de vendas, Curva ABC, Exportar',
+    vendas: 'Vendas, Ver relatórios de vendas, Curva ABC. Clique em Visualizar e depois em Exportar, em CSV',
     aviso: 'Ferramenta independente, sem vínculo com o Bling.',
     cor: { marca: '#35ae60', acao: '#218548', acaoHover: '#1a6e3b', fundo: '#f8fafb', painel: '#ffffff', texto: '#1f2d3d', suave: '#566476', linha: '#dce3ea', tinta: '#edf8f1' },
     fonte: 'Inter, Arial, sans-serif', raio: '8px'
