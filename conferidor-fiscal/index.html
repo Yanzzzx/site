@@ -92,7 +92,7 @@ footer{margin-top:28px;font-size:13px;color:var(--suave)}
  <h1>Conferidor fiscal</h1>
  <p class="sub">Descubra quais produtos da loja podem pagar menos imposto na reforma tributária.</p>
  <div class="painel" style="margin-top:24px">
-  <div class="arq" id="cx-produtos"><div><b>Planilha de produtos</b><br><small></small></div><div><input type="file" id="f-produtos" accept=".csv,text/csv"><label class="bt" for="f-produtos">Escolher</label></div></div>
+  <div class="arq" id="cx-produtos"><div><b>Planilha de produtos</b><br><small></small></div><div><input type="file" id="f-produtos" multiple accept=".csv,text/csv"><label class="bt" for="f-produtos">Escolher</label></div></div>
   <div class="arq" id="cx-vendas"><div><b>Relatório de vendas</b> <span class="mut">(opcional)</span><br><small></small></div><div><input type="file" id="f-vendas" accept=".csv,text/csv"><label class="bt" for="f-vendas">Escolher</label></div></div>
  </div>
  <p class="erro" id="erro" role="alert" hidden></p>
@@ -136,11 +136,17 @@ function caixas(){for(const k of['produtos','vendas']){const a=arqs[k],c=$('cx-'
  c.querySelector('small').textContent=a?a.nome+(k==='produtos'?`, ${a.r.produtos.filter(p=>!p.pai).length} produtos`:''):T[k];c.querySelector('label').textContent=a?'Trocar':'Escolher'}
  $('conferir').disabled=!arqs.produtos||!dados}
 function erro(t){$('erro').textContent=t||'';$('erro').hidden=!t}
-async function abre(e,campo){const f=e.target.files[0];e.target.value='';if(!f)return;erro();
- const b=await f.arrayBuffer(),u=new Uint8Array(b);
- if((u[0]===0xD0&&u[1]===0xCF)||(u[0]===0x50&&u[1]===0x4B))return erro(`${f.name} é um arquivo do Excel. Abra no Excel, salve como CSV e escolha de novo.`);
- let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1252').decode(b)}
- const r=Motor.lerCSV(t);
+async function abre(e,campo){const fs=[...e.target.files];e.target.value='';if(!fs.length)return;erro();
+ const ts=[];
+ for(const f of fs){const b=await f.arrayBuffer(),u=new Uint8Array(b);
+  if((u[0]===0xD0&&u[1]===0xCF)||(u[0]===0x50&&u[1]===0x4B))return erro(`${f.name} é um arquivo do Excel. Exporte de novo em CSV.`);
+  let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1252').decode(b)}
+  ts.push(t.replace(/^\uFEFF/,''))}
+ // O Bling divide a exportação em arquivos de até 1.000 produtos, todos com o mesmo cabeçalho.
+ const un=[...new Set(ts)],cab=t=>t.split(/\r?\n/,1)[0].trim();
+ if(un.some(t=>cab(t)!==cab(un[0])))return erro('Os arquivos têm colunas diferentes. Escolha só as partes da mesma exportação de produtos.');
+ const f={name:fs.length>1?fs.length+' arquivos':fs[0].name};
+ const r=Motor.lerCSV(un.map((t,i)=>i?t.slice(t.indexOf('\n')+1):t.replace(/\s+$/,'')+'\n').join('\n'));
  if(campo==='vendas'&&r.tipo!=='vendas')return erro('Esse arquivo não é um relatório de vendas. Ele precisa ter as colunas Código e Quantidade.');
  if(campo==='produtos'&&r.tipo!=='produtos')return erro('Esse arquivo não é a planilha de produtos. Ela precisa ter as colunas Descrição, NCM e Preço.');
  if(campo==='produtos'&&!r.produtos.length)return erro('A planilha não tem produtos ativos.');

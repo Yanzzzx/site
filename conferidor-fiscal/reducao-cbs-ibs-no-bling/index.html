@@ -36,13 +36,19 @@
 <li>Abra a natureza que a loja usa nas vendas e entre na aba CBS.</li>
 <li>Clique em Adicionar regra. Em "Quando for", troque "Qualquer produto" por NCM e digite o código. Dá para pôr vários NCM na mesma regra.</li>
 <li>Escolha a situação tributária 200 e a classificação da tabela acima.</li>
-<li>Preencha a alíquota, salve e repita na aba IBS.</li>
+<li>Em "Alíq. CBS %", digite a alíquota cheia, 10,4. O Bling preenche sozinho o percentual de redução e a alíquota efetiva.</li>
+<li>Salve e repita na aba IBS, que tem dois campos: 0,05 em "Alíq. IBS/UF %" e 0,05 em "Alíq. IBS/Mun %".</li>
 </ol>
 <p>Faça uma regra para cada classificação. Se a loja usa mais de uma natureza para vender, a regra precisa existir em todas.</p>
 <h2>2. Quando o NCM não basta</h2>
 <p>Alguns NCM juntam produtos com e sem redução. No 9619.00.00, por exemplo, o absorvente tem imposto zero e a fralda tem 60% de redução. Nesses casos, em vez de NCM, escolha Produto ou Grupo de Produtos na regra. O grupo é criado em Todas as configurações, Suprimentos, Grupo de Produtos, e marcado na aba Tributação de cada produto.</p>
 <h2>Cuidado com a alíquota</h2>
-<p>Na nota, a alíquota cheia, o percentual de redução e a alíquota final vão em campos separados. Um produto com 60% de redução leva 10,4%, 60% e 4,16%. Pôr 4,16% no lugar dos 10,4% faz a nota ser rejeitada. A ajuda do Bling não mostra como a tela fica com a situação 200, então faça uma nota de teste e veja os três valores antes de usar nas vendas.</p>
+<p>O campo que você digita é sempre o da alíquota cheia. Os outros dois ficam travados e mudam com a classificação:</p>
+<ul>
+<li>200034 ou 200035, com 60% de redução: 10,4 vira 4,16.</li>
+<li>200003, 200013 ou 200014, com imposto zero: 10,4 vira 0.</li>
+</ul>
+<p>Não digite 4,16 no campo da alíquota, porque o Bling aplicaria a redução de novo. Em dezembro de 2026 a tela ainda abre com as alíquotas de teste: 0,90 na CBS, 0,10 no IBS do estado e 0,00 no do município. Troque pelas de 2027, inclusive na regra geral, a que vale para qualquer produto, se o Bling não atualizar sozinho.</p>
 <h2>3. Confira em uma nota</h2>
 <p>Abra uma nota com um produto da regra e veja se a classificação e o valor da CBS mudaram. Confira também um produto fora da regra, que deve continuar com a classificação 000001.</p>
 <div class="aviso"><p><strong>Confirme com o contador antes de salvar.</strong> Usar a redução em um produto que não tem direito faz a loja pagar menos do que deve, e a diferença pode ser cobrada depois.</p></div>
