@@ -150,18 +150,21 @@ root.TesteEmail={clean:clean,orgDomain:orgDomain,txt:txt,makeResolver:makeResolv
     var ul=el("ul","rows");row(ul,"O aviso contra falsos",DM[r.dmarc]);row(ul,"A lista de quem pode enviar",SP[r.spf]);out.appendChild(ul);
     var ac=el("div","actions");
     if(r.level!=="ok"){
-      ac.appendChild(link("btn-main","https://wa.me/5541991654004?text="+encodeURIComponent("Oi, Yan. Fiz o teste de e-mail do "+r.domain+" e o resultado foi: "+SEAL[r.level]+". Quero saber sobre o ajuste."),"Quero corrigir, por R$ 250"));
+      var msg="Oi, Yan. Fiz o teste de e-mail do "+r.domain+" e o resultado foi: "+SEAL[r.level]+". Quero saber sobre o ajuste.";
+      ac.appendChild(link("btn-main","https://wa.me/5541991654004?text="+encodeURIComponent(msg),"Quero corrigir, por R$ 250"));
+      ac.appendChild(link("","mailto:yan@yanreis.dev.br?subject="+encodeURIComponent("Ajuste de e-mail: "+r.domain)+"&body="+encodeURIComponent(msg),"Prefiro por e-mail"));
     }
     var c=el("button","btn btn-alt");c.type="button";c.appendChild(el("span",0,"Copiar link do resultado"));
     c.addEventListener("click",function(){var u=share(r.domain),s=c.firstElementChild;
       function done(){s.textContent="Link copiado"} function no(){window.prompt?s.textContent=u:0}
       if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,no);else no()});
     ac.appendChild(c);out.appendChild(ac);
+    if(r.level!=="ok")out.appendChild(el("p",0,"O botão abre o WhatsApp. Eu deixo as duas configurações prontas em até 5 dias úteis e ligo o bloqueio aos poucos, nas semanas seguintes. O valor é para os três primeiros clientes, por Pix, em troca de um depoimento."));
     var dt=el("details");dt.appendChild(el("summary",0,"Detalhes para quem cuida do domínio"));
     dt.appendChild(el("code",0,"DMARC: "+(r.dmarcRaw||(r.dmarc==="multi"?"mais de um registro":"nenhum registro em _dmarc."+r.domain))));
     dt.appendChild(el("code",0,"SPF: "+(r.spfRaw||(r.spf==="multi"?"mais de um registro":"nenhum registro"))+(r.lookups!=null?" ("+(r.lookups>10?"mais de 10":r.lookups)+" consultas, limite de 10)":"")));
     dt.appendChild(el("p","reply","O DKIM não aparece neste teste: não dá para conferir de fora sem saber o seletor."));
-    out.appendChild(dt);h.focus({preventScroll:true});
+    out.appendChild(dt);h.focus({preventScroll:true});out.scrollIntoView({block:"start"});
   }
   function csv(rs){
     var L=[["Domínio","Resultado","Aviso contra falsos (DMARC)","Lista de quem pode enviar (SPF)"]].concat(rs.map(function(r){return r.error?[r.domain||r.input,ERR[r.error],"",""]:[r.domain,SEAL[r.level],DM[r.dmarc],SP[r.spf]]}));
@@ -182,7 +185,7 @@ root.TesteEmail={clean:clean,orgDomain:orgDomain,txt:txt,makeResolver:makeResolv
       b.addEventListener("click",function(){var u=URL.createObjectURL(new Blob([csv(rs)],{type:"text/csv;charset=utf-8"})),a=el("a");a.href=u;a.download="teste-email.csv";d.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)});
       ac.appendChild(b);
       if(n)ac.appendChild(link("btn-main","https://wa.me/5541991654004?text="+encodeURIComponent("Oi, Yan. Testei uma lista de "+ok.length+" empresas e "+n+" precisam de ajuste. Quero conversar."),"Falar sobre a lista"));
-      out.appendChild(ac);h.focus({preventScroll:true});
+      out.appendChild(ac);h.focus({preventScroll:true});out.scrollIntoView({block:"start"});
     });
   }
   function mode(m,focus){

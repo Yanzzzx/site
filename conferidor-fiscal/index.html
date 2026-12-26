@@ -67,6 +67,7 @@ details.l>summary:focus-visible{outline-offset:-2px}
 .det details p{margin-top:6px;overflow-wrap:anywhere}
 .vazio{padding:36px 20px;text-align:center;color:var(--suave)}
 #mais{display:block;margin:auto}
+#contador{padding:16px 20px;margin:8px 0 12px;display:grid;gap:6px;color:var(--suave)}#contador b{color:var(--texto);font-weight:600}#contador a{color:var(--acao);font-weight:600}
 #calc{margin-top:4px}
 #calc>div{display:grid;gap:12px;margin-top:12px;max-width:72ch;color:var(--suave)}
 .aj{display:flex;gap:16px;flex-wrap:wrap}.aj label{display:grid;gap:4px;color:var(--texto);font-size:13px}
@@ -89,27 +90,29 @@ footer{margin-top:28px;font-size:13px;color:var(--suave)}
 </style></head><body><nav class="barra" aria-label="Principal"><a href="../">Yan Reis</a><a href="reducao-cbs-ibs-no-bling/">Como configurar</a><a href="mailto:yan@yanreis.dev.br">Contato</a></nav><main>
 
 <section id="inicio">
- <h1>Conferidor fiscal</h1>
- <p class="sub">Descubra quais produtos da loja podem pagar menos imposto na reforma tributária.</p>
+ <h1 id="nome">Conferidor fiscal para o Bling</h1>
+ <p class="sub">Abra a planilha de produtos e veja quais podem ter alíquota zero ou 60% menor de CBS e IBS. Vale para Lucro Presumido, Lucro Real e Simples que optou por pagar a CBS fora da guia. Não precisa de cadastro.</p>
  <div class="painel" style="margin-top:24px">
   <div class="arq" id="cx-produtos"><div><b>Planilha de produtos</b><br><small></small></div><div><input type="file" id="f-produtos" multiple accept=".csv,text/csv"><label class="bt" for="f-produtos">Escolher</label></div></div>
   <div class="arq" id="cx-vendas"><div><b>Relatório de vendas</b> <span class="mut">(opcional)</span><br><small></small></div><div><input type="file" id="f-vendas" accept=".csv,text/csv"><label class="bt" for="f-vendas">Escolher</label></div></div>
  </div>
  <p class="erro" id="erro" role="alert" hidden></p>
  <div class="pe"><button class="lk" id="exemplo">Ver um exemplo</button><button class="bt p" id="conferir" disabled>Conferir</button></div>
- <footer><p>Os arquivos não saem do seu navegador. <span class="aviso"></span></p><p>Em teste, feito por <a href="../">Yan Reis</a>. Achou um erro? <a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></p></footer>
+ <footer><p>Os arquivos não saem do seu navegador. O site conta visitas e cliques, sem os dados da planilha. <span class="aviso"></span></p><p id="outro">Usa outro sistema? <a href="?tema=neutro">Abra a versão que lê CSV de qualquer um</a>.</p><p>Em teste, feito por <a href="../">Yan Reis</a>. Achou um erro? <a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></p></footer>
 </section>
 
 <section id="resultado" hidden>
  <div class="topo"><div><h2 id="tit" tabindex="-1"></h2><p class="sub" id="res"></p></div>
-  <div class="acoes"><button class="bt" id="trocar">Trocar arquivos</button><button class="bt p" id="copia">Copiar para o contador</button></div></div>
+  <div class="acoes"><button class="bt" id="trocar">Trocar arquivos</button><button class="bt p" id="copia">Copiar relatório</button></div></div>
  <div class="painel"><div class="abas" role="tablist" aria-label="Situação dos produtos" id="abas"></div>
   <div id="lista" role="tabpanel"></div></div>
  <a id="guia" href="reducao-cbs-ibs-no-bling/">Como configurar a redução no Bling</a>
+ <div class="painel" id="contador"><p><b>É contador e atende lojas no Bling?</b> Me escreva se algum produto saiu na classificação errada, com o NCM e o nome. Assim eu corrijo a ferramenta.</p><p><a href="mailto:yan@yanreis.dev.br?subject=Conferidor%20fiscal%3A%20classifica%C3%A7%C3%A3o%20errada">Escrever por e-mail</a></p></div>
  <details id="calc"><summary>Como o valor é calculado</summary><div>
   <div class="aj"><label>CBS (%)<input id="cbs" inputmode="decimal" value="10,4"></label><label>ICMS médio da loja (%)<input id="icms" inputmode="decimal" value="12"></label></div>
   <p id="supoe"></p>
   <p>Vale para loja que paga a CBS fora da guia do Simples. O IBS de 0,1% já entra na conta. Não considera créditos de compra.</p>
+  <p>Compara com dez classificações de imposto reduzido: alimentos, higiene e limpeza, dispositivos médicos, acessibilidade, nutrição e insumos agropecuários. Não confere remédios, Imposto Seletivo nem outros regimes, então um produto "Em ordem" ainda pode ter regra própria.</p>
   <p>Regras do <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" style="color:var(--acao)">código aberto da Receita Federal</a>, versão de 26/11/2026, com a tabela de NCM de 01/03/2027.</p></div></details>
  <footer><p>Estimativa. A classificação final é do contador. <span class="aviso"></span></p><p>Em teste, feito por <a href="../">Yan Reis</a>. Achou um erro? <a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></p></footer>
 </section>
@@ -125,7 +128,8 @@ const br=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDig
 const pont=n=>n.length===8?n.slice(0,4)+'.'+n.slice(4,6)+'.'+n.slice(6):n||'vazio';
 const ABAS={corrigir:'Corrigir',confirmar:'Confirmar',problema:'Com problema',ok:'Em ordem'};
 const VAZIO={corrigir:'Nenhum produto para corrigir.',confirmar:'Nada para confirmar.',problema:'Nenhum problema encontrado.',ok:'Nenhum produto em ordem.'};
-$('guia').hidden=T!==TEMAS.bling;
+$('guia').hidden=T!==TEMAS.bling;if(T!==TEMAS.bling){$('nome').textContent='Conferidor fiscal';$('outro').hidden=true;$('contador').querySelector('b').textContent='É contador?'}
+const lei=x=>[...new Set(x.itens.filter(i=>i.a).map(i=>`Anexo ${i.a}${i.i?`, item ${i.i}`:''}`))].join('; ');
 const mede=n=>window.umami&&umami.track(n,{pagina:location.pathname});
 let dados,ncms,desc,arqs={},prods=[],exemplo=false,semVendas=false,semClasse=false,fora=0,aba='corrigir',limite=50,res=[];
 const grupo=r=>r.situacao==='invalido'||r.situacao==='risco'?'problema':r.situacao;
@@ -162,13 +166,13 @@ function linha(r){const g=grupo(r),o=r.sugestao;
  let d=`<p><b>NCM ${esc(pont(r.ncm))}</b>${r.zero?' (faltava o zero inicial)':''}. ${esc(desc.get(r.ncm)||(r.ncm?'Não está na tabela que vale em 01/03/2027. Confira o código com o contador.':'Preencha o NCM no cadastro do produto.'))}</p>`;
  if(r.situacao==='risco')d+=`<p>A classificação ${esc(r.classe)} não aceita este NCM.</p>`;
  for(const x of r.opcoes){const ts=[...new Set(x.itens.map(i=>i.t))].map(t=>dados.textos[t]);
-  d+=`<div><p><b>Classificação ${x.classe}</b>, imposto ${red(x).toLowerCase()}${x.condicional?', se cumprir a condição da lei':''}.${x.pista?` A lei fala em ${esc(x.pista.cita)}.${x.pista.combina===true?' O nome do produto combina.':x.pista.combina===false?' O nome do produto não combina.':''}`:''}</p><details><summary>Ver o texto da lei</summary>${ts.map(t=>`<p>${esc(t)}</p>`).join('')}</details></div>`}
+  d+=`<div><p><b>Classificação ${x.classe}</b>, situação tributária ${x.classe.slice(0,3)}, imposto ${red(x).toLowerCase()}${x.condicional?', se cumprir a condição da lei':''}.${lei(x)?` Lei Complementar 214/2025, ${lei(x)}.`:''}${x.pista?` A lei fala em ${esc(x.pista.cita)}.${x.pista.combina===true?' O nome do produto combina.':x.pista.combina===false?' O nome do produto não combina.':''}`:''}</p><details><summary>Ver o texto da lei</summary>${ts.map(t=>`<p>${esc(t)}</p>`).join('')}</details></div>`}
  return`<details class="l"><summary class="g"><span class="nome">${esc(r.nome)}</span><span class="imp">${imp}</span><span class="val d">${v}</span><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="det">${d}</div></details>`}
 
 function tela(){
  const n=k=>res.filter(r=>grupo(r)===k).length,c=n('corrigir'),soma=res.filter(r=>r.situacao==='corrigir').reduce((a,r)=>a+r.diferenca,0);
  $('tit').textContent=c?conta(c)+' pagar menos imposto':n('confirmar')?conta(n('confirmar'))+' ter imposto menor':'Nenhum produto para corrigir';
- $('res').innerHTML=!c?'':semVendas?'Para ver o valor total, troque os arquivos e inclua o relatório de vendas.':exemplo?`Do jeito que está, a loja paga <b>R$ ${br(soma)}</b> a mais por mês. Loja inventada.`:`${semClasse?'Com imposto integral em tudo, a loja paga':'Do jeito que está, a loja paga'} <b>R$ ${br(soma)}</b> a mais no período do relatório.`;
+ $('res').innerHTML=!c?'':semVendas?'Para ver o valor total, troque os arquivos e inclua o relatório de vendas.':exemplo?`Se nada mudar no cadastro, a loja pagaria <b>R$ ${br(soma)}</b> a mais por mês a partir de 1º de março de 2027. Loja inventada.`:`Com as alíquotas de março de 2027${semClasse?' e imposto integral em tudo':''}, as vendas deste relatório pagariam <b>R$ ${br(soma)}</b> a mais.`;
  $('supoe').textContent=(semClasse?`A planilha não mostra se a loja já configurou alguma redução. A conta supõe imposto integral em todos os produtos.`:'')+(fora?` Itens vendidos que não estão na planilha de produtos: ${fora}.`:'');
  $('supoe').hidden=!$('supoe').textContent;
  $('abas').innerHTML=Object.entries(ABAS).map(([k,t])=>`<button role="tab" data-k="${k}" aria-selected="${k===aba}" tabindex="${k===aba?0:-1}">${t} (${n(k)})</button>`).join('');
@@ -178,7 +182,7 @@ function tela(){
 function relatorio(){const l=['Conferência fiscal para a reforma tributária (CBS e IBS)',`CBS ${$('cbs').value}%, ICMS médio ${$('icms').value}%`,semClasse?'Supõe tributação integral hoje em todos os produtos.':'',''];
  for(const[s,t]of[['corrigir','NCM já se enquadra na redução'],['confirmar','Depende de condição da lei, confirmar'],['invalido','NCM fora da tabela de 01/03/2027'],['risco','Redução no cadastro sem respaldo no NCM']]){
   const x=res.filter(r=>r.situacao===s);if(!x.length)continue;l.push(t+':');
-  for(const r of x)l.push(`- ${r.nome} | NCM ${pont(r.ncm)}${r.sugestao?` | cClassTrib ${r.sugestao.classe} (imposto ${red(r.sugestao).toLowerCase()}) ${r.sugestao.pista?` | a lei fala em ${r.sugestao.pista.cita}`:''} | ${r.improvavel?'pouco provável pelo nome':'R$ '+br(r.diferenca)}${r.improvavel?'':semVendas?' por unidade':exemplo?' por mês':' no período'}`:s==='risco'?` | hoje ${r.classe}`:''}`);l.push('')}
+  for(const r of x)l.push(`- ${r.nome} | NCM ${pont(r.ncm)}${r.sugestao?` | CST ${r.sugestao.classe.slice(0,3)} | cClassTrib ${r.sugestao.classe} (imposto ${red(r.sugestao).toLowerCase()})${lei(r.sugestao)?` | LC 214/2025, ${lei(r.sugestao)}`:''}${r.sugestao.pista?` | a lei fala em ${r.sugestao.pista.cita}`:''} | ${r.improvavel?'pouco provável pelo nome':'R$ '+br(r.diferenca)}${r.improvavel?'':semVendas?' por unidade':exemplo?' por mês':' no período'}`:s==='risco'?` | hoje ${r.classe}`:''}`);l.push('')}
  return l.join('\n')+'Estimativa. A classificação final é do contador.'}
 
 $('f-produtos').onchange=e=>abre(e,'produtos');$('f-vendas').onchange=e=>abre(e,'vendas');
@@ -189,7 +193,7 @@ $('abas').onclick=e=>{const b=e.target.closest('button');if(b){aba=b.dataset.k;l
 $('abas').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const k=Object.keys(ABAS);aba=k[(k.indexOf(aba)+d+k.length)%k.length];limite=50;tela();$('abas').querySelector('[aria-selected=true]').focus()};
 $('lista').onclick=e=>{if(e.target.id==='mais'){limite+=50;tela()}};
 for(const i of['cbs','icms'])$(i).oninput=()=>{calcula();tela()};
-let tm;$('copia').onclick=async()=>{let t='Copiado';try{await navigator.clipboard.writeText(relatorio());mede(exemplo?'copiou-exemplo':'copiou-relatorio')}catch{t='Não deu para copiar'}$('copia').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('copia').textContent='Copiar para o contador',2500)};
+let tm;$('copia').onclick=async()=>{let t='Copiado';try{await navigator.clipboard.writeText(relatorio());mede(exemplo?'copiou-exemplo':'copiou-relatorio')}catch{t='Não deu para copiar'}$('copia').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('copia').textContent='Copiar relatório',2500)};
 (async()=>{caixas();try{const[a,b]=await Promise.all([fetch('regras.json').then(r=>r.json()),fetch('ncm.csv').then(r=>r.text())]);
  dados=a;desc=new Map(b.split(/\r?\n/).slice(1).filter(Boolean).map(l=>{const i=l.indexOf(';');return[l.slice(0,i),l.slice(i+1).replace(/^"|"$/g,'').replace(/<[^>]+>/g,'')]}));ncms=new Set(desc.keys());caixas()}
  catch{erro('Não consegui carregar as tabelas. Recarregue a página.')}})();
