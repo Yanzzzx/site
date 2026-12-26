@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odoo 20 access rights: users see more after the upgrade | Yan Reis</title>
+<meta name="description" content="After an upgrade to Odoo 20, users can read records that were hidden in Odoo 19. Two cases with real counts, a script to find them and how to fix them.">
+<link rel="canonical" href="https://yanreis.dev.br/odoo-20-access-rights/">
+<meta name="theme-color" content="#07304f">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Yan Reis">
+<meta property="og:url" content="https://yanreis.dev.br/odoo-20-access-rights/"><meta property="og:title" content="Odoo 20 access rights: users see more after the upgrade"><meta property="og:description" content="After an upgrade to Odoo 20, users can read records that were hidden in Odoo 19. Two cases with real counts, a script to find them and how to fix them."><meta property="og:image" content="https://yanreis.dev.br/odoo-20-access-rights/result.png">
+<link rel="icon" type="image/svg+xml" href="../icone.svg">
+<link rel="preload" href="../fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Odoo 20 access rights: users see more after the upgrade","inLanguage":"en","datePublished":"2026-12-26","author":{"@type":"Person","name":"Yan Reis","url":"https://github.com/Yanzzzx"},"mainEntityOfPage":"https://yanreis.dev.br/odoo-20-access-rights/","image":"https://yanreis.dev.br/odoo-20-access-rights/result.png"}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7a45e9e4-c6d2-4a9d-9cff-05ecc1ddc9e6" data-exclude-search="true" data-exclude-hash="true" data-domains="yanreis.dev.br"></script><script defer src="../js/medir.js"></script>
+</head>
+<body>
+<a class="pular" href="#content">Skip to content</a>
+<div class="ceu"><header class="topo"><div class="w"><a class="marca" href="../" hreflang="pt-BR">Yan Reis</a><nav aria-label="Main"><a href="#check">Script</a><a href="#module">Module</a><a href="#contact">Contact</a></nav></div></header>
+<section class="abre"><div class="w"><div><h1>Odoo 20 upgrade: users can see more records than before</h1><p class="guia">A filter that limited a user in Odoo 19 can stop working in Odoo 20, with no error on the screen. Here are two cases, run on both versions with the same data, and a script to find yours.</p></div></div></section></div><main id="content"><section class="sec"><div class="w guia-txt"><h2>What changed</h2>
+<p>Up to Odoo 19, access rights (<code>ir.model.access</code>) said what a group could do with a model, and record rules (<code>ir.rule</code>) said which records. Odoo 20 has a single model for both, <code>ir.access</code>. Each line has the operations, an optional group and an optional domain, which is the filter. A line with a group gives access. A line without a group limits everybody, like a global rule in Odoo 19.</p>
+<p>The difference appears when one group of the user has a filter and another has none:</p>
+<ul>
+<li><strong>Odoo 19:</strong> the filter still applies, unless another group has its own "all records" rule.</li>
+<li><strong>Odoo 20:</strong> each group adds access, so the group without a filter wins.</li>
+</ul>
+<p>Inherited groups count too. Every salesperson is also an Internal User, even if nobody ticked that.</p>
+<h2>Case 1: salespeople who see only their own contacts</h2>
+<p>Say a company added a record rule to the Salesperson group, so that each one sees only their own contacts. In Odoo 19 it works. In Odoo 20, Internal User has a line that reads all contacts with no filter, and every salesperson inherits it.</p>
+<p>In the test, Bruno read 5 of 11 contacts in Odoo 19 and all 11 in Odoo 20, even with the same filter written again on the Salesperson group. Odoo's conversion script did not keep the rule: it removed it from the module and printed a warning.</p>
+<h2>Case 2: a small group that only reads orders</h2>
+<p>Ana is a salesperson in the standard Sales group "User: Own Documents Only". She is also in a small custom group, Order Viewer, which gives read access to sales orders and has no record rule. Bruno is only a salesperson, and Carla is only in Order Viewer.</p>
+<p>There are 48 orders, each with a salesperson. This is how many each of them can read:</p>
+<div class="tbl"><table><thead><tr><th>User</th><th>Groups</th><th class="n">Odoo 19</th><th class="n">Odoo 20</th></tr></thead><tbody>
+<tr><td><strong class="nb">Ana</strong></td><td>Salesperson and Order Viewer</td><td class="n">12</td><td class="n"><strong>48</strong></td></tr>
+<tr><td><span class="nb">Bruno</span></td><td>Salesperson</td><td class="n">18</td><td class="n">18</td></tr>
+<tr><td><span class="nb">Carla</span></td><td>Order Viewer</td><td class="n">48</td><td class="n">48</td></tr>
+</tbody></table></div>
+<p>The custom module was converted with Odoo's own script, and this is the line it wrote. The empty value at the end is the domain, so there is no filter:</p>
+<pre tabindex="0" style="font-size:.8125rem"><code>id,name,model_id,group_id/id,operation,domain
+access_order_viewer,order viewer,sale.order,order_viewer.group_order_viewer,r,</code></pre>
+<p>The file is valid and the module installs without a problem. If you test with Bruno or with Carla, everything looks fine.</p>
+<h2>The converter may not warn you</h2>
+<p>The script, <code>19.4-00-ir-access</code>, checks for this combination. When the access right and the rule are both in the old format, it prints a warning that contains "acl group without rules, giving access to ALL records".</p>
+<p>In case 2 it printed nothing. The rule for own orders comes from the Sales app, which is already converted in Odoo 20, and only the custom module was still in the old format. A company that added a single group of its own can have the same problem.</p>
+<p>The script also converts module files only. Permissions created in the Odoo interface are migrated with the database, and I have not tested that.</p>
+<h2 id="check">How to find it</h2>
+<p>Count what each user can read before the upgrade, count again after it, and compare. Save this as <code>count_access.py</code> and put your own models in the list:</p>
+<pre tabindex="0"><code>import csv
+from odoo.exceptions import AccessError
+
+# only models that are installed in both databases
+MODELS = ["sale.order", "res.partner", "account.move"]
+
+users = env["res.users"].search(
+    [("share", "=", False)], order="login")
+
+with open("access_%s.csv" % env.cr.dbname, "w") as f:
+    out = csv.writer(f)
+    for user in users:
+        companies = user.company_ids.ids
+        for name in MODELS:
+            model = env[name].with_user(user).with_context(
+                active_test=False,
+                allowed_company_ids=companies)
+            try:
+                total = model.search_count([])
+            except AccessError:
+                total = "no access"
+            out.writerow([user.login, name, total])</code></pre>
+<p>Run it on a copy of the old database and on a copy of the upgraded one, each with the Odoo code of its own version and your usual config file. Stay in the same folder:</p>
+<pre tabindex="0"><code>odoo19/odoo-bin shell -c odoo19.conf \
+    -d old_copy --no-http &lt; count_access.py
+odoo20/odoo-bin shell -c odoo20.conf \
+    -d new_copy --no-http &lt; count_access.py
+diff access_old_copy.csv access_new_copy.csv</code></pre>
+<p>For case 2, this is the whole output:</p>
+<pre tabindex="0"><code>4c4
+&lt; ana,sale.order,12
+---
+&gt; ana,sale.order,48</code></pre>
+<p>Some limits to keep in mind:</p>
+<ul>
+<li>Use copies where nobody is working, or new records will look like new access.</li>
+<li>It counts reading only, and it skips portal and archived users.</li>
+<li>On a large database, start with a few models. Models with their own search code, such as messages, can give different totals for other reasons.</li>
+<li>Not every difference is a mistake. Odoo also changed some standard permissions, and users can lose access too.</li>
+</ul>
+<h2>How to fix it</h2>
+<p><strong>If the user does not need the extra group, remove it.</strong> Without Order Viewer, Ana went back to 12 and nobody else changed.</p>
+<p><strong>If the user needs both groups, or the access is inherited,</strong> add an access right with no group, which can only limit. Its domain has to check the group first. This read-only line on <code>sale.order</code> gave the same totals as Odoo 19 for all four users in the test:</p>
+<pre tabindex="0"><code>[] if (
+    user.has_group('sales_team.group_sale_salesman_all_leads')
+    or not user.has_group('sales_team.group_sale_salesman')
+) else [('user_id', 'in', [user.id, False])]</code></pre>
+<p>Add any other group that must see everything, such as Invoicing, and test every role.</p>
+<div class="aviso"><p><strong>Without that check, you lock people out.</strong> With only <code>[('user_id', '=', user.id)]</code> in the domain, Ana went back to 12, but Carla dropped from 48 orders to 0 and the administrator from 48 to 18.</p></div>
+<h2 id="module">A free module that compares access for you</h2>
+<p>I am a systems analyst in Curitiba, Brazil, and I publish Access Before and After. It makes this comparison for every user and for all four operations: read, change, create and delete. You count on the old database, download a small file, add it to the new one and get a list of who gained or lost access.</p>
+<figure><a href="result.png"><img src="result.png" width="1280" height="440" loading="lazy" alt="List in Odoo 20 showing that Ana could read 12 of 48 sales orders before and can read all 48 after"></a><figcaption>Demo data, from a different setup than the cases above. The list covers every operation, so it also shows changes made by Odoo.</figcaption></figure>
+<p>It only reads your data, and the file has user logins and counts, not the content of records. It is open source and works from Odoo 10 to Odoo 20. It compares totals, not lists of records, and it has not been tested yet with Odoo Enterprise or with Odoo's own upgrade service.</p>
+<div class="actions"><a class="btn btn-main" href="https://apps.odoo.com/apps/modules/20.0/access_before_after">Get it on Odoo Apps</a><a class="btn" href="https://github.com/Yanzzzx/access_before_after">See the code</a></div>
+<p style="margin-top:28px">If you have an upgrade to Odoo 20 coming and can try it on a copy of a real database, <a href="mailto:yan@yanreis.dev.br">write to me</a>. A real case helps me more than any demo database.</p>
+<p class="reply fontes">Tested in December 2026 on Odoo Community 19.0 and 20.0. Sources in the Odoo code: <a href="https://github.com/odoo/odoo/blob/19.0/odoo/addons/base/models/ir_rule.py" rel="nofollow">record rules in 19</a>, <a href="https://github.com/odoo/odoo/blob/20.0/odoo/addons/base/models/ir_access.py" rel="nofollow">access rights in 20</a> and <a href="https://github.com/odoo/odoo/blob/20.0/odoo/upgrade_code/19.4-00-ir-access.py" rel="nofollow">the converter</a>. This page is not affiliated with Odoo S.A.</p>
+</div></section></main>
+<footer class="pe ceu" id="contact"><div class="w"><h2>Contact</h2><div class="dados"><a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a><a href="https://github.com/Yanzzzx">GitHub</a></div><ul class="portas"><li><a href="../" hreflang="pt-BR" lang="pt-BR">Site em português</a></li></ul><small>Yan Reis, systems analyst in Curitiba, Brazil</small></div></footer>
+
+</body>
+</html>

@@ -148,3 +148,7 @@ th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lista-guia{padding-left:1.3em}.lista-guia li{margin-top:8px}
 .guia-item{display:inline-block;padding:10px 0 2px}
 .previa a{color:inherit;text-decoration:underline;display:inline-block;padding:6px 0}
+
+.guia-txt pre{margin:16px 0 0;padding:18px 20px;background:#0d2437;color:#eaf3f6;border-radius:12px;overflow-x:auto;font:400 .9063rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4}
+.guia-txt :not(pre)>code{font:400 .92em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef4f7;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.guia-txt figure{margin-top:22px}.guia-txt figure img{border:1px solid #cfdbe1;border-radius:12px}.guia-txt figcaption{margin-top:8px;font-size:.9688rem;color:var(--fraco)}
