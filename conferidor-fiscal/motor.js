@@ -112,16 +112,16 @@
     if (c || l.length) { l.push(c); linhas.push(l); }
     const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     // O relatorio pode ter linhas de titulo antes do cabecalho.
-    const k = linhas.slice(0, 10).findIndex(x => { const n = x.map(norm); return n.some(c => /^(descricao|nome|produto)/.test(c)) && n.some(c => /^(ncm|classificacao fiscal|quantidade|preco)/.test(c)); });
+    const k = linhas.slice(0, 10).findIndex(x => { const n = x.map(norm); return n.some(c => /^(descricao|nome|produto|titulo)/.test(c)) && n.some(c => /^(ncm|codigo ncm|classificacao fiscal|quantidade|preco)/.test(c)); });
     const h = (linhas.splice(0, Math.max(k, 0) + 1).pop() || []).map(norm);
     const exato = (...ns) => { for (const n of ns) { const i = h.indexOf(n); if (i >= 0) return i; } return -1; };
     const acha = (...ns) => { const e = exato(...ns); if (e >= 0) return e; for (const n of ns) { const i = h.findIndex(x => x.startsWith(n)); if (i >= 0) return i; } return -1; };
     const cel = (x, i) => i < 0 ? '' : (x[i] ?? '').trim();
     const ix = {
-      nome: acha('descricao', 'nome', 'produto'), ncm: acha('ncm', 'classificacao fiscal'),
-      preco: exato('preco', 'preco de venda', 'preco venda', 'preco unitario', 'valor', 'valor de venda', 'valor unitario'),
+      nome: acha('descricao', 'nome', 'produto', 'titulo'), ncm: acha('ncm', 'codigo ncm', 'classificacao fiscal'),
+      preco: exato('preco', 'preco de venda', 'preco venda', 'preco unitario', 'preco unitario de venda', 'valor', 'valor de venda', 'valor unitario'),
       vendas: acha('vendas', 'quantidade vendida', 'qtd vendida'), classe: acha('cclasstrib', 'classificacao tributaria'),
-      codigo: exato('codigo', 'codigo (sku)', 'sku', 'codigo do produto'), pai: exato('codigo pai'), situacao: exato('situacao'),
+      codigo: exato('codigo', 'codigo (sku)', 'sku', 'codigo do produto'), pai: exato('codigo pai', 'codigo do pai'), situacao: exato('situacao'),
       qtd: exato('quantidade', 'quantidade vendida', 'qtd'), total: exato('valor total', 'valor total de venda', 'total')
     };
     // Relatorio de vendas do Bling (Curva ABC): tem codigo e quantidade, nao tem NCM.
@@ -135,7 +135,7 @@
       }
       return { tipo: 'vendas', mapa };
     }
-    if (ix.nome < 0 || ix.ncm < 0 || ix.preco < 0) return { erro: 'Faltam colunas. Preciso de Descrição, NCM (ou Classificação fiscal) e Preço.' };
+    if (ix.nome < 0 || ix.ncm < 0) return { erro: 'Faltam colunas. Preciso de Descrição e NCM (ou Classificação fiscal).' };
     let inativos = 0;
     const vivas = linhas.filter(x => {
       if (!cel(x, ix.nome)) return false;
@@ -146,10 +146,10 @@
     const pais = new Set(vivas.map(x => cel(x, ix.pai)).filter(Boolean));
     const produtos = vivas.map(x => {
       const codigo = cel(x, ix.codigo), nome = cel(x, ix.nome), pai = nomes.get(cel(x, ix.pai));
-      return { codigo, nome: cel(x, ix.pai) && pai && !nome.startsWith(pai) ? `${pai}, ${nome}` : nome, ncm: x[ix.ncm], preco: num(x[ix.preco]),
+      return { codigo, nome: cel(x, ix.pai) && pai && !nome.startsWith(pai) ? `${pai}, ${nome}` : nome, ncm: x[ix.ncm], preco: ix.preco < 0 ? 0 : num(x[ix.preco]),
         vendas: ix.vendas < 0 ? 1 : num(x[ix.vendas]), classe: ix.classe < 0 ? INTEGRAL : x[ix.classe], pai: !!codigo && pais.has(codigo) };
     });
-    return { tipo: 'produtos', semVendas: ix.vendas < 0, semClasse: ix.classe < 0, inativos, produtos };
+    return { tipo: 'produtos', semPreco: ix.preco < 0, semVendas: ix.vendas < 0, semClasse: ix.classe < 0, inativos, produtos };
   }
 
   // Junta produtos e vendas pelo codigo. O produto pai so conta se foi vendido com o proprio codigo.
@@ -163,5 +163,62 @@
     return { produtos: l, fora: [...mapa.keys()].filter(c => !usados.has(c)).length };
   }
 
-  g.Motor = { confere, opcoes, imposto, lerCSV, junta, vale, limpa };
+  // Junta os produtos em poucas regras. Regra por NCM so quando todos os produtos da loja com aquele
+  // NCM pedem a mesma classificacao; se o NCM mistura casos, a regra tem que ser por produto.
+  function regras(res) {
+    const alvo = r => (r.situacao === 'corrigir' || r.situacao === 'confirmar') && !r.improvavel ? r.sugestao.classe : null;
+    const porNcm = new Map();
+    for (const r of res) { if (!porNcm.has(r.ncm)) porNcm.set(r.ncm, []); porNcm.get(r.ncm).push(r); }
+    const saida = new Map();
+    for (const [ncm, l] of porNcm) {
+      const classes = new Set(l.map(alvo));
+      for (const c of classes) {
+        if (!c) continue;
+        const r = saida.get(c) || { classe: c, cst: c.slice(0, 3), reducao: 0, ncms: [], produtos: [] };
+        const meus = l.filter(x => alvo(x) === c), falta = meus.some(x => x.situacao === 'confirmar');
+        r.reducao = meus[0].sugestao.reducao;
+        if (classes.size === 1) r.ncms.push({ ncm, itens: meus, confirmar: falta, misto: meus.some(x => x.sugestao.condicional || x.opcoes.filter(o => !o.raro).length > 1) });
+        else r.produtos.push(...meus.map(x => ({ item: x, confirmar: x.situacao === 'confirmar' })));
+        saida.set(c, r);
+      }
+    }
+    return [...saida.values()].sort((a, b) => a.classe.localeCompare(b.classe));
+  }
+
+  // Le .xlsx sem biblioteca: abre o zip, descomprime e devolve cada aba como CSV.
+  async function lerXLSX(buf) {
+    const v = new DataView(buf), u = new Uint8Array(buf), txt = new TextDecoder();
+    let f = u.length - 22; while (f >= 0 && v.getUint32(f, true) !== 0x06054b50) f--;
+    if (f < 0) throw new Error('zip');
+    const arq = {}; let p = v.getUint32(f + 16, true);
+    for (let i = v.getUint16(f + 10, true); i--;) {
+      const metodo = v.getUint16(p + 10, true), tam = v.getUint32(p + 20, true), nn = v.getUint16(p + 28, true), ne = v.getUint16(p + 30, true), nc = v.getUint16(p + 32, true), ini = v.getUint32(p + 42, true);
+      arq[txt.decode(u.subarray(p + 46, p + 46 + nn))] = { metodo, tam, ini }; p += 46 + nn + ne + nc;
+    }
+    const abre = async n => {
+      const a = arq[n]; if (!a) return null;
+      const d = a.ini + 30 + v.getUint16(a.ini + 26, true) + v.getUint16(a.ini + 28, true), b = u.subarray(d, d + a.tam);
+      const s = a.metodo ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : txt.decode(b);
+      return new DOMParser().parseFromString(s, 'application/xml');
+    };
+    const tag = (n, t) => [...n.getElementsByTagNameNS('*', t)];
+    const texto = n => tag(n, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+    const ss = await abre('xl/sharedStrings.xml'), frases = ss ? tag(ss, 'si').map(texto) : [];
+    const abas = Object.keys(arq).filter(n => /^xl\/worksheets\/[^/]+\.xml$/.test(n)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })), saida = [];
+    for (const n of abas) {
+      const linhas = tag(await abre(n), 'row').map(l => {
+        const c = []; let k = 0;
+        for (const x of tag(l, 'c')) {
+          const ref = (x.getAttribute('r') || '').replace(/\d/g, ''); if (ref) k = [...ref].reduce((s, y) => s * 26 + y.charCodeAt(0) - 64, 0) - 1;
+          const tipo = x.getAttribute('t'), val = tag(x, 'v')[0]?.textContent ?? '';
+          c[k++] = tipo === 's' ? frases[+val] ?? '' : tipo === 'inlineStr' ? texto(x) : val;
+        }
+        return Array.from(c, y => '"' + String(y ?? '').replace(/\r?\n/g, ' ').replace(/"/g, '""') + '"').join(';');
+      });
+      saida.push(linhas.join('\n'));
+    }
+    return saida;
+  }
+
+  g.Motor = { regras, lerXLSX, confere, opcoes, imposto, lerCSV, junta, vale, limpa };
 })(typeof window === 'undefined' ? globalThis : window);
