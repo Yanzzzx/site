@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alíquota reduzida de CBS e IBS na Omie: como configurar | Yan Reis</title>
+<meta name="description" content="Como configurar na Omie os produtos com alíquota zero ou 60% menor de CBS e IBS: exceção por NCM ou por produto no cenário fiscal.">
+<link rel="canonical" href="https://yanreis.dev.br/conferidor-fiscal/reducao-cbs-ibs-na-omie/">
+<meta name="theme-color" content="#07304f">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Yan Reis">
+<meta property="og:url" content="https://yanreis.dev.br/conferidor-fiscal/reducao-cbs-ibs-na-omie/"><meta property="og:title" content="Alíquota reduzida de CBS e IBS na Omie: como configurar | Yan Reis"><meta property="og:description" content="Como configurar na Omie os produtos com alíquota zero ou 60% menor de CBS e IBS: exceção por NCM ou por produto no cenário fiscal."><meta property="og:image" content="https://yanreis.dev.br/imagem.png">
+<link rel="icon" type="image/svg+xml" href="../../icone.svg">
+<link rel="preload" href="../../fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../estilo.css">
+
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7a45e9e4-c6d2-4a9d-9cff-05ecc1ddc9e6" data-exclude-search="true" data-exclude-hash="true" data-domains="yanreis.dev.br"></script><script defer src="../../js/medir.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="ceu"><header class="topo"><div class="w"><a class="marca" href="../../">Yan Reis</a><nav aria-label="Principal"><a href="../../conferidor-fiscal/?tema=omie">Conferidor</a><a href="../../conferidor-fiscal/reducao-cbs-ibs-na-omie/" aria-current="page">Como configurar</a><a href="#contato">Contato</a></nav></div></header><nav class="trilha" aria-label="Você está em"><div class="w"><a href="../../">Início</a><a href="../../conferidor-fiscal/">Conferidor fiscal</a><span aria-current="page">Alíquota reduzida na Omie</span></div></nav>
+<section class="abre"><div class="w "><div><h1>Alíquota reduzida de CBS e IBS na Omie</h1><p class="guia">Na Omie, o cenário fiscal vale para todos os produtos. O que tem imposto zero ou 60% menor entra como exceção, por NCM ou por produto.</p></div></div></section></div><main id="conteudo"><section class="sec"><div class="w guia-txt"><h2>Para quem vale</h2>
+<p>Para a loja que paga a CBS fora da guia do Simples: Lucro Presumido, Lucro Real ou Simples com opção pelo regime regular do IBS e da CBS, o chamado híbrido. A cobrança está marcada para começar em 1º de março de 2027, com 10,4% de CBS e 0,1% de IBS. O Supremo ainda precisa confirmar essa data em plenário.</p>
+<h2>Produtos mais comuns com redução</h2>
+<div class="tbl"><table><thead><tr><th>Produtos</th><th>Classificação</th><th>Imposto</th></tr></thead><tbody>
+<tr><td>Cesta básica: arroz, feijão, café, leite, massas, farinha de trigo, açúcar, carnes</td><td>200003</td><td>Zero</td></tr>
+<tr><td>Frutas, legumes, verduras e ovos</td><td>200014</td><td>Zero</td></tr>
+<tr><td>Absorventes e tampões</td><td>200013</td><td>Zero</td></tr>
+<tr><td>Outros alimentos: mel, sucos naturais, iogurte, óleos vegetais, pão de forma</td><td>200034</td><td>60% menor</td></tr>
+<tr><td>Higiene e limpeza: sabonete, creme dental, papel higiênico, água sanitária, fralda</td><td>200035</td><td>60% menor</td></tr>
+</tbody></table></div>
+<p>A lista é um resumo. O que decide é o NCM e, em vários casos, uma condição escrita na lei. O conferidor lê a lista de produtos exportada da Omie, separa quais se enquadram e diz quais exceções criar. A leitura da Omie ainda está em teste.</p>
+<div class="actions"><a class="btn btn-main" href="../?tema=omie">Conferir meus produtos</a></div>
+<h2>1. Exporte a lista de produtos</h2>
+<p>Abra a lista de produtos, clique nela com o botão direito e escolha Exportar, em Excel (XLSX) ou CSV. O arquivo respeita os filtros da tela, então deixe à mostra a descrição, o código, o NCM e o preço.</p>
+<h2>2. Crie a exceção no cenário fiscal</h2>
+<ol>
+<li>No módulo Vendas e NF-e, clique em Impostos.</li>
+<li>Abra com dois cliques o cenário fiscal que a loja usa nas vendas.</li>
+<li>Clique no cartão IBS e CBS (Reforma Tributária). O que está ali vale para todos os produtos.</li>
+<li>Em Adicionar exceção por NCM ou por Produto, escolha o NCM na lista.</li>
+<li>Preencha o CST 200 e a classificação da tabela acima.</li>
+<li>Salve e repita para cada NCM.</li>
+</ol>
+<p>A exceção é criada para um NCM de cada vez, então comece pelos produtos que mais vendem. Se a loja usa mais de um cenário fiscal para vender, a exceção precisa existir em todos.</p>
+<h2>3. Quando o NCM não basta</h2>
+<p>Alguns NCM juntam produtos com e sem redução. No 9619.00.00, por exemplo, o absorvente tem imposto zero e a fralda tem 60% de redução. Nesses casos, crie a exceção pelo produto, e não pelo NCM.</p>
+<h2>Confira a alíquota</h2>
+<p>A ajuda da Omie, lida em 27 de dezembro de 2026, ainda mostra as alíquotas de teste, de 0,9% e 0,1%, preenchidas pelo sistema conforme o CST. Antes de março, veja se elas mudaram para 10,4% de CBS e 0,1% de IBS.</p>
+<h2>4. Confira em um pedido</h2>
+<p>Crie um pedido de venda com um produto da exceção, edite o item e clique em Reforma Tributária, na barra da direita. Ali aparecem a classificação, a base de cálculo e o valor da CBS e do IBS. Confira também um produto sem exceção.</p>
+<div class="aviso"><p><strong>Confirme com o contador antes de salvar.</strong> Usar a redução em um produto que não tem direito faz a loja pagar menos do que deve, e a diferença pode ser cobrada depois.</p></div>
+<p>O mesmo passo a passo em outros sistemas: <a href="../reducao-cbs-ibs-no-bling/">Bling</a>, <a href="../reducao-cbs-ibs-no-olist/">Olist (Tiny)</a> e <a href="../reducao-cbs-ibs-no-mercado-livre/">Mercado Livre</a>.</p>
+<p class="reply fontes">Fontes: ajuda da Omie, <a href="https://ajuda.omie.com.br/pt-BR/articles/13291407-configurando-o-ibs-e-o-cbs-no-omie" rel="nofollow">configurando o IBS e a CBS</a> e <a href="https://ajuda.omie.com.br/pt-BR/articles/12702141-acessando-filtrando-e-exportando-informacoes-no-omie" rel="nofollow">exportando listagens</a>, lidas em 27 de dezembro de 2026; Lei Complementar 214/2025; <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" rel="nofollow">código aberto da Receita Federal</a>. Feito pela documentação, sem teste em uma conta da Omie. Página independente, sem vínculo com a Omie.</p>
+</div></section></main>
+<footer class="pe ceu" id="contato"><div class="w"><h2>Me chama</h2><div class="dados"><a href="https://wa.me/5541991654004?text=Oi%2C%20Yan.%20Vim%20pela%20p%C3%A1gina%20conferidor-fiscal%20do%20seu%20site.">WhatsApp (41) 99165-4004</a><a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></div><ul class="portas"><li><a href="../../">Site, e-mail e Google para empresas</a></li><li><a href="../../ia-para-imobiliarias/">Treinamento de IA para imobiliárias</a></li><li><a href="../../camaras/">Transparência das câmaras do Paraná</a></li><li><a href="../../conferidor-fiscal/">Conferidor fiscal para lojas</a></li></ul><small>Yan Gonçalves Reis, Curitiba, PR. Este site conta visitas e cliques com o Umami, sem registrar o que você digita.</small></div></footer>
+
+</body>
+</html>

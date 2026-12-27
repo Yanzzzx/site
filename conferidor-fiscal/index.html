@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conferidor fiscal: produtos com CBS e IBS reduzidos no Bling</title>
-<meta name="description" content="Abra a planilha de produtos do Bling e veja quais podem ter alíquota zero ou 60% menor de CBS e IBS, e quanto a loja pagaria a mais.">
+<title>Conferidor fiscal: CBS e IBS reduzidos no Bling, Olist e Omie</title>
+<meta name="description" content="Abra a planilha de produtos do Bling, Olist, Omie ou Mercado Livre e veja quais podem ter alíquota zero ou 60% menor de CBS e IBS, e quanto a loja pagaria a mais.">
 <link rel="canonical" href="https://yanreis.dev.br/conferidor-fiscal/">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Yan Reis"><meta property="og:url" content="https://yanreis.dev.br/conferidor-fiscal/"><meta property="og:title" content="Conferidor fiscal: produtos com CBS e IBS reduzidos no Bling"><meta property="og:description" content="Abra a planilha de produtos do Bling e veja quais podem ter alíquota zero ou 60% menor de CBS e IBS, e quanto a loja pagaria a mais."><meta property="og:image" content="https://yanreis.dev.br/imagem.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Yan Reis"><meta property="og:url" content="https://yanreis.dev.br/conferidor-fiscal/"><meta property="og:title" content="Conferidor fiscal: CBS e IBS reduzidos no Bling, Olist e Omie"><meta property="og:description" content="Abra a planilha de produtos do Bling, Olist, Omie ou Mercado Livre e veja quais podem ter alíquota zero ou 60% menor de CBS e IBS, e quanto a loja pagaria a mais."><meta property="og:image" content="https://yanreis.dev.br/imagem.png">
 <link rel="icon" type="image/svg+xml" href="../icone.svg">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="7a45e9e4-c6d2-4a9d-9cff-05ecc1ddc9e6" data-exclude-search="true" data-exclude-hash="true" data-domains="yanreis.dev.br"></script><script defer src="../js/medir.js"></script>
 <style>
@@ -38,6 +38,8 @@ button,input,summary{font:inherit;color:inherit}
 .arq input:focus-visible+.bt{outline:2px solid var(--acao);outline-offset:2px}
 .arq.ok small{color:var(--acao);font-weight:500;overflow-wrap:anywhere}
 .pe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.sis{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.sis a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--painel);color:var(--texto);text-decoration:none;font-weight:500}.sis a:hover{border-color:var(--acao)}.sis [aria-current]{border-color:var(--acao);color:var(--acao);background:var(--tinta);font-weight:600}
+.nota{margin-top:14px;color:var(--suave)}.nota a{color:var(--acao);font-weight:600}
 .erro{color:#b3261e;font-weight:500;margin-top:14px}
 /* resultado */
 .topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 32px;flex-wrap:wrap;margin-bottom:24px}
@@ -94,13 +96,15 @@ footer{margin-top:28px;font-size:13px;color:var(--suave)}
 <section id="inicio">
  <h1 id="nome">Conferidor fiscal para o Bling</h1>
  <p class="sub">Abra a planilha de produtos e veja quais podem ter alíquota zero ou 60% menor de CBS e IBS. Vale para Lucro Presumido, Lucro Real e Simples que optou por pagar a CBS fora da guia. Não precisa de cadastro.</p>
- <div class="painel" style="margin-top:24px">
+ <nav class="sis" id="sis" aria-label="Sistema da loja"></nav>
+ <p class="nota" id="teste" hidden>A leitura deste sistema ainda está em teste: só usei planilhas de exemplo. Se a sua não abrir ou sair errada, <a href="mailto:yan@yanreis.dev.br?subject=Conferidor%20fiscal%3A%20planilha%20n%C3%A3o%20abriu">me escreva</a> dizendo quais são as colunas.</p>
+ <div class="painel" style="margin-top:20px">
   <div class="arq" id="cx-produtos"><div><b>Planilha de produtos</b><br><small></small></div><div><input type="file" id="f-produtos" multiple accept=".csv,.xlsx,text/csv"><label class="bt" for="f-produtos">Escolher</label></div></div>
   <div class="arq" id="cx-vendas"><div><b>Relatório de vendas</b> <span class="mut">(opcional)</span><br><small></small></div><div><input type="file" id="f-vendas" accept=".csv,.xlsx,text/csv"><label class="bt" for="f-vendas">Escolher</label></div></div>
  </div>
  <p class="erro" id="erro" role="alert" hidden></p>
  <div class="pe"><button class="lk" id="exemplo">Ver um exemplo</button><button class="bt p" id="conferir" disabled>Conferir</button></div>
- <footer><p>Os arquivos não saem do seu navegador. O site conta visitas e cliques, sem os dados da planilha. <span class="aviso"></span></p><p id="outro">Usa outro sistema? <a href="?tema=olist">Olist (Tiny)</a>, <a href="?tema=omie">Omie</a>, <a href="?tema=mercadolivre">Mercado Livre</a> ou <a href="?tema=neutro">qualquer outro</a>.</p><p>Em teste, feito por <a href="../">Yan Reis</a>. Achou um erro? <a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></p></footer>
+ <footer><p>Os arquivos não saem do seu navegador. O site conta visitas e cliques, sem os dados da planilha. <span class="aviso"></span></p><p>Em teste, feito por <a href="../">Yan Reis</a>. Achou um erro? <a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></p></footer>
 </section>
 
 <section id="resultado" hidden>
@@ -130,9 +134,13 @@ const br=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDig
 const pont=n=>n.length===8?n.slice(0,4)+'.'+n.slice(4,6)+'.'+n.slice(6):n||'vazio';
 const ABAS={corrigir:'Corrigir',confirmar:'Confirmar',regras:'Regras',problema:'Com problema',ok:'Em ordem'};
 const VAZIO={regras:'Nenhuma regra para criar.',corrigir:'Nenhum produto para corrigir.',confirmar:'Nada para confirmar.',problema:'Nenhum problema encontrado.',ok:'Nenhum produto em ordem.'};
-$('guia').hidden=$('nav-guia').hidden=T!==TEMAS.bling;if(T!==TEMAS.bling){$('nome').textContent=T===TEMAS.neutro?'Conferidor fiscal':'Conferidor fiscal para '+(T===TEMAS.mercadolivre?'o ':'')+T.app;$('outro').hidden=T===TEMAS.neutro;document.title=$('nome').textContent;$('contador').querySelector('b').textContent='É contador?'}
+const chave=Object.keys(TEMAS).find(k=>TEMAS[k]===T);
+$('sis').innerHTML=Object.entries(TEMAS).map(([k,t])=>`<a href="${k==='bling'?'./':'?tema='+k}"${k===chave?' aria-current="true"':''}>${k==='neutro'?'Outro':t.app}</a>`).join('');
+$('teste').hidden=!T.emTeste;if(T.nome||T===TEMAS.neutro){$('nome').textContent=T.nome||'Conferidor fiscal';document.title=$('nome').textContent+' | Yan Reis';$('contador').querySelector('b').textContent='É contador?'}
+for(const i of['guia','nav-guia']){$(i).hidden=!T.guia;if(T.guia)$(i).href=T.guia}
+if(T!==TEMAS.bling)$('guia').textContent='Como configurar a redução '+({olist:'no Olist',omie:'na Omie',mercadolivre:'no Mercado Livre'}[chave]||'');
 const lei=x=>[...new Set(x.itens.filter(i=>i.a).map(i=>`Anexo ${i.a}${i.i?`, item ${i.i}`:''}`))].join('; ');
-const mede=n=>window.umami&&umami.track(n,{pagina:location.pathname});
+const mede=n=>window.umami&&umami.track(n,{pagina:location.pathname,sistema:chave});
 let dados,ncms,desc,arqs={},prods=[],exemplo=false,semVendas=false,semClasse=false,semPreco=false,fora=0,aba='corrigir',limite=50,res=[];
 const grupo=r=>r.situacao==='invalido'||r.situacao==='risco'?'problema':r.situacao;
 const red=o=>o.reducao===100?'Zero':o.reducao+'% menor';

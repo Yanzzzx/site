@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alíquota reduzida de CBS e IBS no Olist (Tiny): como configurar | Yan Reis</title>
+<meta name="description" content="Como cadastrar no Olist, antigo Tiny, os produtos com alíquota zero ou 60% menor de CBS e IBS: regra específica por NCM ou produto, códigos e alíquotas.">
+<link rel="canonical" href="https://yanreis.dev.br/conferidor-fiscal/reducao-cbs-ibs-no-olist/">
+<meta name="theme-color" content="#07304f">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Yan Reis">
+<meta property="og:url" content="https://yanreis.dev.br/conferidor-fiscal/reducao-cbs-ibs-no-olist/"><meta property="og:title" content="Alíquota reduzida de CBS e IBS no Olist (Tiny): como configurar | Yan Reis"><meta property="og:description" content="Como cadastrar no Olist, antigo Tiny, os produtos com alíquota zero ou 60% menor de CBS e IBS: regra específica por NCM ou produto, códigos e alíquotas."><meta property="og:image" content="https://yanreis.dev.br/imagem.png">
+<link rel="icon" type="image/svg+xml" href="../../icone.svg">
+<link rel="preload" href="../../fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../estilo.css">
+
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7a45e9e4-c6d2-4a9d-9cff-05ecc1ddc9e6" data-exclude-search="true" data-exclude-hash="true" data-domains="yanreis.dev.br"></script><script defer src="../../js/medir.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="ceu"><header class="topo"><div class="w"><a class="marca" href="../../">Yan Reis</a><nav aria-label="Principal"><a href="../../conferidor-fiscal/?tema=olist">Conferidor</a><a href="../../conferidor-fiscal/reducao-cbs-ibs-no-olist/" aria-current="page">Como configurar</a><a href="#contato">Contato</a></nav></div></header><nav class="trilha" aria-label="Você está em"><div class="w"><a href="../../">Início</a><a href="../../conferidor-fiscal/">Conferidor fiscal</a><span aria-current="page">Alíquota reduzida no Olist</span></div></nav>
+<section class="abre"><div class="w "><div><h1>Alíquota reduzida de CBS e IBS no Olist (Tiny)</h1><p class="guia">Quem não cadastrar regra vai emitir com imposto integral. O produto que tem imposto zero ou 60% menor precisa de uma regra específica.</p></div></div></section></div><main id="conteudo"><section class="sec"><div class="w guia-txt"><h2>Para quem vale</h2>
+<p>Para a loja que paga a CBS fora da guia do Simples: Lucro Presumido, Lucro Real ou Simples com opção pelo regime regular do IBS e da CBS, o chamado híbrido. A cobrança está marcada para começar em 1º de março de 2027, com 10,4% de CBS e 0,1% de IBS. O Supremo ainda precisa confirmar essa data em plenário.</p>
+<h2>Produtos mais comuns com redução</h2>
+<div class="tbl"><table><thead><tr><th>Produtos</th><th>Classificação</th><th>Imposto</th></tr></thead><tbody>
+<tr><td>Cesta básica: arroz, feijão, café, leite, massas, farinha de trigo, açúcar, carnes</td><td>200003</td><td>Zero</td></tr>
+<tr><td>Frutas, legumes, verduras e ovos</td><td>200014</td><td>Zero</td></tr>
+<tr><td>Absorventes e tampões</td><td>200013</td><td>Zero</td></tr>
+<tr><td>Outros alimentos: mel, sucos naturais, iogurte, óleos vegetais, pão de forma</td><td>200034</td><td>60% menor</td></tr>
+<tr><td>Higiene e limpeza: sabonete, creme dental, papel higiênico, água sanitária, fralda</td><td>200035</td><td>60% menor</td></tr>
+</tbody></table></div>
+<p>A lista é um resumo. O que decide é o NCM e, em vários casos, uma condição escrita na lei. O conferidor lê a planilha de produtos do Olist, separa quais se enquadram e monta a lista de regras. A leitura do Olist ainda está em teste.</p>
+<div class="actions"><a class="btn btn-main" href="../?tema=olist">Conferir meus produtos</a></div>
+<h2>1. Crie a regra específica</h2>
+<ol>
+<li>Em Configurações, abra a aba Tributação (RTC) e procure a seção NF-e e NFC-e.</li>
+<li>Entre em Cadastro de Regras Tributárias e clique em Cadastrar regra tributária.</li>
+<li>Escolha o CST 200 e o cClassTrib da tabela acima.</li>
+<li>Informe a alíquota principal cheia. O campo não pode ficar vazio nem zerado, mesmo quando há redução. Em 2027 são 10,4 na CBS, 0,05 no IBS do estado e 0,05 no do município.</li>
+<li>No percentual de redução, use número inteiro: 60, e não 0,60. Para imposto zero, 100.</li>
+<li>Escolha se a regra vale para produtos, NCM ou grupos de NCM.</li>
+<li>Marque as naturezas de operação de venda. Sem nenhuma, o sistema não deixa salvar.</li>
+</ol>
+<p>Faça uma regra para cada classificação.</p>
+<h2>2. Quando o NCM não basta</h2>
+<p>Alguns NCM juntam produtos com e sem redução. No 9619.00.00, por exemplo, o absorvente tem imposto zero e a fralda tem 60% de redução. O Olist resolve isso bem, porque segue uma ordem: primeiro a regra do produto, depois a do NCM e por último a da natureza de operação. Dá para criar a regra do NCM com o caso mais comum da loja e outra só para os produtos diferentes.</p>
+<h2>Cuidado com o atalho de grupo</h2>
+<p>O Olist aceita um grupo de NCM no formato XXXX.??.??, com os quatro primeiros dígitos. Funciona para mel (0409), café (0901) e mate (0903), em que o grupo inteiro tem a mesma redução. Na maioria dos outros, o grupo mistura produto com e sem redução. O 1905, por exemplo, tem pão francês, bolo e biscoito. Na dúvida, use o NCM completo.</p>
+<h2>Em janeiro e fevereiro de 2027</h2>
+<p>Ainda não há cobrança. O Olist informa que troca sozinho as alíquotas padrão em janeiro, para 10,4 na CBS e 0,05 em cada parte do IBS. Quem mudou as alíquotas à mão continua com o valor antigo e precisa revisar. Empresa do Regime Normal ou do Simples híbrido que nunca configurou nada passa a usar CST 000 e cClassTrib 000001, que é o imposto integral.</p>
+<h2>3. Confira em uma nota</h2>
+<p>Abra uma nota com um produto da regra e veja se o cClassTrib e o valor da CBS mudaram. Nota que já estava criada precisa ser aberta e salva de novo para recalcular.</p>
+<div class="aviso"><p><strong>Confirme com o contador antes de salvar.</strong> Usar a redução em um produto que não tem direito faz a loja pagar menos do que deve, e a diferença pode ser cobrada depois.</p></div>
+<p>O mesmo passo a passo em outros sistemas: <a href="../reducao-cbs-ibs-no-bling/">Bling</a>, <a href="../reducao-cbs-ibs-na-omie/">Omie</a> e <a href="../reducao-cbs-ibs-no-mercado-livre/">Mercado Livre</a>.</p>
+<p class="reply fontes">Fontes: ajuda do Olist, <a href="https://ajuda.olist.com/reforma-tributaria/configuracoes-de-nf-e-e-nfc-e-rtc" rel="nofollow">configurações de NF-e e NFC-e</a> e <a href="https://olist.helpjuice.com/como-se-preparar-para-a-reforma-tributaria-em-2027-novo-prazo-1%C2%BA-de-marco-" rel="nofollow">preparação para 2027</a>, lidas em 27 de dezembro de 2026; Lei Complementar 214/2025; <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" rel="nofollow">código aberto da Receita Federal</a>. Feito pela documentação, sem teste em uma conta do Olist. Página independente, sem vínculo com a Olist.</p>
+</div></section></main>
+<footer class="pe ceu" id="contato"><div class="w"><h2>Me chama</h2><div class="dados"><a href="https://wa.me/5541991654004?text=Oi%2C%20Yan.%20Vim%20pela%20p%C3%A1gina%20conferidor-fiscal%20do%20seu%20site.">WhatsApp (41) 99165-4004</a><a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></div><ul class="portas"><li><a href="../../">Site, e-mail e Google para empresas</a></li><li><a href="../../ia-para-imobiliarias/">Treinamento de IA para imobiliárias</a></li><li><a href="../../camaras/">Transparência das câmaras do Paraná</a></li><li><a href="../../conferidor-fiscal/">Conferidor fiscal para lojas</a></li></ul><small>Yan Gonçalves Reis, Curitiba, PR. Este site conta visitas e cliques com o Umami, sem registrar o que você digita.</small></div></footer>
+
+</body>
+</html>

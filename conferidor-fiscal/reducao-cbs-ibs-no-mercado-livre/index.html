@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regra tributária de CBS e IBS no Mercado Livre: alíquota reduzida | Yan Reis</title>
+<meta name="description" content="Como criar no emissor de NF-e do Mercado Livre a regra tributária de produtos com alíquota zero ou 60% menor de CBS e IBS e ligar aos anúncios.">
+<link rel="canonical" href="https://yanreis.dev.br/conferidor-fiscal/reducao-cbs-ibs-no-mercado-livre/">
+<meta name="theme-color" content="#07304f">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Yan Reis">
+<meta property="og:url" content="https://yanreis.dev.br/conferidor-fiscal/reducao-cbs-ibs-no-mercado-livre/"><meta property="og:title" content="Regra tributária de CBS e IBS no Mercado Livre: alíquota reduzida | Yan Reis"><meta property="og:description" content="Como criar no emissor de NF-e do Mercado Livre a regra tributária de produtos com alíquota zero ou 60% menor de CBS e IBS e ligar aos anúncios."><meta property="og:image" content="https://yanreis.dev.br/imagem.png">
+<link rel="icon" type="image/svg+xml" href="../../icone.svg">
+<link rel="preload" href="../../fontes/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../estilo.css">
+
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7a45e9e4-c6d2-4a9d-9cff-05ecc1ddc9e6" data-exclude-search="true" data-exclude-hash="true" data-domains="yanreis.dev.br"></script><script defer src="../../js/medir.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="ceu"><header class="topo"><div class="w"><a class="marca" href="../../">Yan Reis</a><nav aria-label="Principal"><a href="../../conferidor-fiscal/?tema=mercadolivre">Conferidor</a><a href="../../conferidor-fiscal/reducao-cbs-ibs-no-mercado-livre/" aria-current="page">Como configurar</a><a href="#contato">Contato</a></nav></div></header><nav class="trilha" aria-label="Você está em"><div class="w"><a href="../../">Início</a><a href="../../conferidor-fiscal/">Conferidor fiscal</a><span aria-current="page">Alíquota reduzida no Mercado Livre</span></div></nav>
+<section class="abre"><div class="w "><div><h1>Alíquota reduzida de CBS e IBS no emissor do Mercado Livre</h1><p class="guia">No emissor de notas do Mercado Livre, a redução fica em uma regra tributária, que só vale depois de ligada ao anúncio. No Simples híbrido, sem essa ligação a nota sai com imposto integral.</p></div></div></section></div><main id="conteudo"><section class="sec"><div class="w guia-txt"><h2>Para quem vale</h2>
+<p>Para quem emite a nota pelo próprio Mercado Livre e paga a CBS fora da guia do Simples: Lucro Presumido, Lucro Real ou Simples híbrido. Quem emite por outro sistema configura lá. A cobrança está marcada para começar em 1º de março de 2027, com 10,4% de CBS e 0,1% de IBS. O Supremo ainda precisa confirmar essa data em plenário.</p>
+<h2>Produtos mais comuns com redução</h2>
+<div class="tbl"><table><thead><tr><th>Produtos</th><th>Classificação</th><th>Imposto</th></tr></thead><tbody>
+<tr><td>Cesta básica: arroz, feijão, café, leite, massas, farinha de trigo, açúcar, carnes</td><td>200003</td><td>Zero</td></tr>
+<tr><td>Frutas, legumes, verduras e ovos</td><td>200014</td><td>Zero</td></tr>
+<tr><td>Absorventes e tampões</td><td>200013</td><td>Zero</td></tr>
+<tr><td>Outros alimentos: mel, sucos naturais, iogurte, óleos vegetais, pão de forma</td><td>200034</td><td>60% menor</td></tr>
+<tr><td>Higiene e limpeza: sabonete, creme dental, papel higiênico, água sanitária, fralda</td><td>200035</td><td>60% menor</td></tr>
+</tbody></table></div>
+<p>A lista é um resumo. O que decide é o NCM e, em vários casos, uma condição escrita na lei. O conferidor lê a planilha com título, SKU e NCM dos anúncios e separa os SKUs de cada regra. A leitura do Mercado Livre ainda está em teste.</p>
+<div class="actions"><a class="btn btn-main" href="../?tema=mercadolivre">Conferir meus anúncios</a></div>
+<h2>1. Crie as regras na planilha</h2>
+<ol>
+<li>Em Configurações, abra Nota Fiscal (Emissor de NF-e), Configurações Fiscais e Regras Tributárias.</li>
+<li>Clique em Criar regras em planilha e baixe o modelo.</li>
+<li>Preencha a aba Regras tributárias. Dê à regra um nome fácil de achar depois, como "Alimentos zero SP".</li>
+<li>No bloco IBS e CBS, escolha na lista o CST 200 e o cClassTrib da tabela acima.</li>
+<li>Nas colunas de redução da CBS e do IBS, escreva 60 ou 100. Zero quer dizer sem redução, e vazio quer dizer não configurado.</li>
+<li>Envie o arquivo sem mudar colunas, abas nem o nome. Se houver erro, o sistema devolve um arquivo apontando a linha e a coluna.</li>
+</ol>
+<p>Cada regra ocupa uma linha para cada tipo de comprador, e o Full tem ainda a linha de envio de estoque. No Lucro Presumido e no Lucro Real, a mesma linha também leva IPI, PIS, Cofins e ICMS por estado. Quem já tem regra pronta pode partir dela: a parte nova é o bloco do IBS e da CBS.</p>
+<h2>2. Ligue a regra aos anúncios</h2>
+<p>Criar a regra não basta. Em Anúncios, selecione os produtos, clique em Alterar no Editor em massa e depois em Dados fiscais, e escolha a regra. Para muitos produtos, use Alterar pelo Excel. Para um só, abra os três pontos do anúncio e vá em Dados fiscais.</p>
+<h2>3. Separe os produtos com o mesmo NCM</h2>
+<p>Alguns NCM juntam produtos com e sem redução. No 9619.00.00, por exemplo, o absorvente tem imposto zero e a fralda tem 60% de redução. No Mercado Livre a ligação é por anúncio, então cada um pode ficar em uma regra diferente, mesmo com o NCM igual.</p>
+<h2>4. Confira em uma nota</h2>
+<p>Depois da primeira venda com a regra, abra a nota e veja a classificação e o valor da CBS. Confira também um anúncio sem redução.</p>
+<div class="aviso"><p><strong>Confirme com o contador antes de salvar.</strong> Usar a redução em um produto que não tem direito faz a loja pagar menos do que deve, e a diferença pode ser cobrada depois.</p></div>
+<p>O mesmo passo a passo em outros sistemas: <a href="../reducao-cbs-ibs-no-bling/">Bling</a>, <a href="../reducao-cbs-ibs-no-olist/">Olist (Tiny)</a> e <a href="../reducao-cbs-ibs-na-omie/">Omie</a>.</p>
+<p class="reply fontes">Fontes: central de vendedores do Mercado Livre, <a href="https://vendedores.mercadolivre.com.br/aprender/nota/regras-tributarias-o-que-sao-e-como-funcionam" rel="nofollow">o que são as regras tributárias</a>, <a href="https://vendedores.mercadolivre.com.br/aprender/nota/como-preencher-a-planilha-de-regras-tributarias" rel="nofollow">planilha no Regime Normal</a> e <a href="https://vendedores.mercadolivre.com.br/aprender/nota/como-criar-regras-tributarias-no-simples-nacional-hibrido" rel="nofollow">regras no Simples híbrido</a>, lidas em 27 de dezembro de 2026; Lei Complementar 214/2025; <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" rel="nofollow">código aberto da Receita Federal</a>. Feito pela documentação, sem teste em uma conta de vendedor. Página independente, sem vínculo com o Mercado Livre.</p>
+</div></section></main>
+<footer class="pe ceu" id="contato"><div class="w"><h2>Me chama</h2><div class="dados"><a href="https://wa.me/5541991654004?text=Oi%2C%20Yan.%20Vim%20pela%20p%C3%A1gina%20conferidor-fiscal%20do%20seu%20site.">WhatsApp (41) 99165-4004</a><a href="mailto:yan@yanreis.dev.br">yan@yanreis.dev.br</a></div><ul class="portas"><li><a href="../../">Site, e-mail e Google para empresas</a></li><li><a href="../../ia-para-imobiliarias/">Treinamento de IA para imobiliárias</a></li><li><a href="../../camaras/">Transparência das câmaras do Paraná</a></li><li><a href="../../conferidor-fiscal/">Conferidor fiscal para lojas</a></li></ul><small>Yan Gonçalves Reis, Curitiba, PR. Este site conta visitas e cliques com o Umami, sem registrar o que você digita.</small></div></footer>
+
+</body>
+</html>
